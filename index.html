@@ -155,6 +155,26 @@ details.sec>summary .tag.focusTag{color:#7a5200; background:#fdf3d7}
   color:#fff; border-radius:12px; padding:13px 16px; font-weight:700; text-align:center;
   display:none; box-shadow:0 6px 20px rgba(0,0,0,.25)}
 .toast.show{display:block}
+
+.guideBtn{background:#fff;color:var(--teal);border:none;border-radius:999px;
+  padding:10px 20px;font-size:16px;font-weight:800;font-family:inherit;cursor:pointer;min-height:48px}
+.guideStep{text-align:center;padding:6px 2px}
+.guideIcon{font-size:56px;line-height:1.2}
+.guideStep h3{font-size:23px;margin:8px 0;color:var(--teal)}
+.guideStep p{font-size:18px;line-height:1.9;margin:8px 0;text-align:start}
+.guideStep p.center{text-align:center}
+.guideMock{background:#eef5f3;border:1.5px solid var(--line);border-radius:14px;
+  padding:14px;margin:14px 0;font-size:17px}
+.guideMock .mockBtn{display:inline-block;border:1.5px solid var(--line);background:#fff;
+  border-radius:10px;padding:10px 16px;margin:4px;font-weight:700}
+.guideMock .mockBtn.on{background:var(--teal2);color:#fff;border-color:var(--teal2)}
+.guideMock .mockBtn.bad{background:#b3261e;color:#fff;border-color:#b3261e}
+.guideDots{display:flex;gap:6px;justify-content:center;margin:14px 0 4px}
+.guideDots span{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.guideDots span.on{background:var(--teal2);width:26px;border-radius:99px}
+.guideCount{text-align:center;color:var(--muted);font-weight:700;margin-top:6px}
+.guideFaq{text-align:start;font-size:17px;line-height:1.85}
+.guideFaq b{color:var(--teal)}
 @media print{
   body{padding:0; background:#fff}
   header.top,main,#bottomBar,.toast{display:none!important}
@@ -169,7 +189,7 @@ details.sec>summary .tag.focusTag{color:#7a5200; background:#fdf3d7}
 <header class="top">
   <h1>استمارة الزيارة التفتيشية المسائية</h1>
   <p>تعبئة على الهاتف لكل عضو حسب محوره، ثم دمج عند المجمّع — بلا خادم</p>
-  <div class="pills"><span id="saveState">جاهز</span><span id="connState">متصل</span></div>
+  <div class="pills"><span id="saveState">جاهز</span><span id="connState">متصل</span><button class="guideBtn" id="guideBtn" type="button">📖 دليل الاستخدام</button></div>
 </header>
 <main>
   <section class="card focus" id="focusPanel" aria-label="لوحة التركيز"></section>
@@ -236,6 +256,22 @@ details.sec>summary .tag.focusTag{color:#7a5200; background:#fdf3d7}
     <div class="btnRow">
       <button class="btn primary" id="applyConflictsBtn" type="button">اعتماد الاختيارات وإتمام الدمج</button>
       <button class="btn warn" id="cancelConflictsBtn" type="button">إلغاء الدمج كله</button>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal" id="guideModal" role="dialog" aria-label="دليل الاستخدام">
+  <div class="sheet">
+    <div id="guideBody"></div>
+    <div class="guideDots" id="guideDots"></div>
+    <div class="guideCount" id="guideCount"></div>
+    <div class="btnRow">
+      <button class="btn" id="guidePrev" type="button">السابق</button>
+      <button class="btn primary" id="guideNext" type="button">التالي</button>
+    </div>
+    <div class="btnRow">
+      <button class="btn" id="guideClose" type="button" style="width:100%">إغلاق الدليل وبدء التعبئة</button>
     </div>
   </div>
 </div>
@@ -1289,6 +1325,10 @@ function afterChange(){save();updateFocus();updateDots();}
 function findBlock(listId){for(const s of SECTIONS)for(const b of s.blocks)
  if(b.t==="persons"&&b.id===listId)return b;return null;}
 function bindEvents(){
+ $("guideBtn").addEventListener("click",openGuide);
+ $("guideClose").addEventListener("click",closeGuide);
+ $("guidePrev").addEventListener("click",()=>{if(guideIdx>0){guideIdx--;renderGuide();}});
+ $("guideNext").addEventListener("click",()=>{if(guideIdx<GUIDE_STEPS.length-1){guideIdx++;renderGuide();}else closeGuide();});
  $("memberName").addEventListener("input",e=>{state.meta.member=e.target.value;save();});
  $("axisGrid").addEventListener("click",e=>{
   const btn=e.target.closest("[data-axis]");if(!btn)return;
@@ -1515,9 +1555,47 @@ function setupOffline(){
   $("startCard").appendChild(p);
  }
 }
+
+/* ================= دليل الاستخدام ================= */
+const GUIDE_STEPS=[
+ {icon:"📱",title:"أولاً: افتحها مرة وأنت متصل",
+  body:'<p>قبل الزيارة، افتح رابط الاستمارة مرة واحدة وأنت عندك إنترنت، وثبّتها على الشاشة الرئيسية من قائمة المتصفح: «تثبيت التطبيق» أو «الإضافة إلى الشاشة الرئيسية».</p><p>بعد هذه المرة الواحدة، تشتغل الاستمارة كاملة <b>بدون إنترنت</b> داخل المستشفى.</p>'},
+ {icon:"🧭",title:"اكتب اسمك واختر محورك",
+  body:'<p>في أعلى الاستمارة: اكتب اسمك، ثم اضغط محورك الذي اتفقتم عليه:</p><div class="guideMock">١ الأطباء والطوارئ<br>٢ الردهات والعمليات والأشعة<br>٣ المختبرات ومصرف الدم والصيدليات<br>٤ الإداري والهندسي والدفاع المدني</div><p>أقسام محورك ستظهر لك أولاً ومفتوحة.</p>'},
+ {icon:"✍️",title:"عبّي قسمك فقط، ولا تخف من الفراغ",
+  body:'<p>امشِ على أقسامك وعبّي ما تراه بعينك فقط.</p><p><b>ما تتركه فارغاً لا يظهر في التقرير أبداً</b>، فلا أحد مجبر على تعبئة كل شيء.</p><p>والحفظ تلقائي لحظة بلحظة — لا يوجد زر حفظ تنساه.</p>'},
+ {icon:"👤",title:"بطاقة الشخص",
+  body:'<p>لكل شخص: اكتب <b>الاسم</b> و<b>العنوان أو الاختصاص</b>، ثم اضغط زراً واحداً:</p><div class="guideMock"><span class="mockBtn on">متواجد</span><span class="mockBtn bad">غير متواجد</span><span class="mockBtn">مجاز</span></div><p>لإضافة شخص آخر اضغط «+ إضافة صف»، ولحذف صف أخطأت به اضغط «حذف هذا الصف». رقم الهاتف اختياري.</p>'},
+ {icon:"✅",title:"بنود الفحص والنظافة",
+  body:'<p>بنود الفحص أزرار جاهزة: اضغط <b>نعم</b> أو <b>لا</b>، وفي النظافة <b>جيدة</b> أو <b>غير جيدة</b>، واكتب ملاحظة قصيرة إن احتجت.</p><div class="guideMock"><span class="mockBtn on">جيدة</span><span class="mockBtn bad">غير جيدة</span></div><p>قسم النظافة مشترك بين الجميع: قيّم فقط الأماكن التي دخلتها ورأيتها بنفسك.</p>'},
+ {icon:"📴",title:"انقطع الإنترنت؟ لا مشكلة",
+  body:'<p>إذا رأيت أعلى الشاشة «غير متصل — التعبئة مستمرة» فهذا طبيعي داخل المستشفى.</p><p>التعبئة والحفظ والتقرير كلها تشتغل بدون شبكة. الشيء الوحيد الذي ينتظر الشبكة هو إرسال ملفك بواتساب في النهاية.</p>'},
+ {icon:"📤",title:"في النهاية: أرسل قسمك",
+  body:'<p>عندما تكمل، اضغط زر <b>«إرسال قسمي»</b> أسفل الشاشة، واختر واتساب، وأرسل الملف إلى المجمّع.</p><p>أرسل <b>الملف نفسه</b> لا صورة شاشة. وإن عدّلت شيئاً بعد الإرسال، أعد الإرسال وأخبر المجمّع.</p>'},
+ {icon:"🧩",title:"للمجمّع: الدمج والتقرير",
+  body:'<p>المجمّع يضغط «استيراد أقسام الفريق» ويختار ملفات الأعضاء، فتندمج كلها في استمارته.</p><p>إن اختلف عضوان على حقل واحد، تظهر القيمتان واسما العضوين ليختار المعتمدة — لا شيء يُستبدل بصمت.</p><p>ثم يراجع غير المتواجدين والتوصيات، ويضغط «معاينة التقرير» وينسخ النص النهائي.</p>'},
+ {icon:"❓",title:"أسئلة تخطر بالبال",
+  body:'<div class="guideFaq"><p><b>أغلقت الصفحة بالخطأ؟</b><br>افتحها من جديد، تعبئتك محفوظة كما هي.</p><p><b>أخطأت في اسم أو زر؟</b><br>ارجع وعدّله في أي وقت قبل الإرسال.</p><p><b>لا أعرف جواب بند؟</b><br>اتركه فارغاً واسأل المجمّع — الفراغ لا يظهر في التقرير.</p><p><b>أين تذهب بياناتي؟</b><br>تبقى على هاتفك، ولا تخرج إلا بالملف الذي ترسله أنت للمجمّع.</p></div>'}
+];
+let guideIdx=0;
+function renderGuide(){
+ const st=GUIDE_STEPS[guideIdx];
+ $("guideBody").innerHTML='<div class="guideStep"><div class="guideIcon">'+st.icon+"</div><h3>"+
+  st.title+"</h3>"+st.body+"</div>";
+ $("guideDots").innerHTML=GUIDE_STEPS.map((_,i)=>'<span class="'+(i===guideIdx?"on":"")+'"></span>').join("");
+ $("guideCount").textContent="خطوة "+(guideIdx+1)+" من "+GUIDE_STEPS.length;
+ $("guidePrev").style.visibility=guideIdx===0?"hidden":"visible";
+ $("guideNext").textContent=guideIdx===GUIDE_STEPS.length-1?"انتهى الدليل ✓":"التالي";
+}
+function openGuide(){guideIdx=0;renderGuide();$("guideModal").classList.add("open");}
+function closeGuide(){
+ $("guideModal").classList.remove("open");
+ try{localStorage.setItem("ev-guide-seen","1");}catch(e){}
+}
 function init(){
  defaultOpen();renderAll();bindEvents();setupOffline();
  $("saveState").textContent="جاهز — الحفظ تلقائي";
+ try{if(!localStorage.getItem("ev-guide-seen"))openGuide();}catch(e){}
 }
 if(typeof document!=="undefined"&&document.getElementById("sections"))init();
 if(typeof module!=="undefined"&&module.exports)

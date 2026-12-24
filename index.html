@@ -1,0 +1,1522 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b3d3a">
+<title>استمارة الزيارة التفتيشية المسائية</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="زيارات مسائية">
+<style>
+:root{
+  --ink:#14201e; --muted:#5a6b68; --bg:#eef3f1; --card:#fff; --line:#d7e0dc;
+  --teal:#0b3d3a; --teal2:#0e6b62; --accent:#c98a1b; --ok:#137547; --okbg:#e2f2e7;
+  --bad:#b42318; --badbg:#fdecea; --leave:#8a6d00; --leavebg:#fdf3d7; --radius:14px;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic","Noto Sans Arabic",Arial,sans-serif;
+  font-size:16px; line-height:1.55; padding-bottom:96px}
+header.top{background:linear-gradient(160deg,var(--teal),#10554e); color:#fff;
+  padding:18px 16px 14px; position:relative}
+header.top h1{margin:0 0 2px; font-size:21px; font-weight:800}
+header.top p{margin:0; color:#cfe6e1; font-size:13.5px}
+.pills{display:flex; gap:8px; margin-top:10px; flex-wrap:wrap}
+#saveState,#connState{background:rgba(255,255,255,.14);
+  border:1px solid rgba(255,255,255,.35); color:#fff; border-radius:999px;
+  padding:3px 12px; font-size:12.5px; min-height:28px; display:flex; align-items:center}
+main{max-width:760px; margin:0 auto; padding:12px 12px 8px}
+.card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+  padding:14px; margin:0 0 12px; box-shadow:0 1px 3px rgba(11,61,58,.06)}
+.card h2{margin:0 0 10px; font-size:17px}
+label.fl{display:block; font-size:13.5px; color:var(--muted); margin:0 0 4px; font-weight:600}
+input[type=text],input[type=tel],input[type=number],input[type=date],select,textarea{
+  width:100%; min-height:48px; padding:10px 12px; font:inherit; font-size:16px;
+  border:1.5px solid var(--line); border-radius:10px; background:#fbfdfc; color:var(--ink)}
+textarea{min-height:76px; resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--teal2); outline-offset:1px; border-color:var(--teal2)}
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+@media(max-width:520px){.grid2{grid-template-columns:1fr 1fr}}
+.axisGrid{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:6px}
+.axisBtn{min-height:64px; border:1.5px solid var(--line); background:#fbfdfc; border-radius:12px;
+  font:inherit; font-size:14.5px; font-weight:700; padding:10px; cursor:pointer; text-align:start; color:var(--ink)}
+.axisBtn small{display:block; font-weight:400; color:var(--muted); font-size:12.5px; margin-top:2px}
+.axisBtn.on{border-color:var(--teal2); background:#e6f3f0; box-shadow:inset 0 0 0 1px var(--teal2)}
+/* focus panel */
+.focus{background:linear-gradient(160deg,#0b3d3a,#0e5a51); color:#fff; border:none}
+.focus h2{color:#fff; display:flex; align-items:center; gap:8px}
+.focus .sub{color:#cfe6e1; font-size:13px; margin:-6px 0 10px}
+.counters{display:grid; grid-template-columns:repeat(4,1fr); gap:7px}
+.counter{background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.22);
+  border-radius:12px; padding:10px 8px; text-align:center}
+.counter .n{font-size:23px; font-weight:800; line-height:1.1}
+.counter .t{font-size:11.5px; color:#d9ece8}
+.counter.bad .n{color:#ffb4ab}
+.counter.ok .n{color:#9fe8c0}
+.focusList{margin:12px 0 0; font-size:14.5px}
+.focusList b{color:#ffd98a}
+.focusList ul{margin:4px 0 0; padding-inline-start:20px}
+.focusList .none{color:#bcd8d2}
+/* sections */
+details.sec{background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+  margin:0 0 12px; box-shadow:0 1px 3px rgba(11,61,58,.06); overflow:hidden}
+details.sec>summary{list-style:none; cursor:pointer; padding:15px 14px; font-weight:800;
+  font-size:16.5px; display:flex; align-items:center; gap:9px; min-height:56px}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary .chev{margin-inline-start:auto; color:var(--muted); transition:transform .2s; font-size:14px}
+details.sec[open]>summary .chev{transform:rotate(180deg)}
+details.sec>summary .tag{font-size:11.5px; font-weight:700; color:var(--teal2);
+  background:#e6f3f0; border-radius:999px; padding:2px 9px}
+details.sec>summary .tag.focusTag{color:#7a5200; background:#fdf3d7}
+.dot{width:11px; height:11px; border-radius:50%; background:#cbd5d1; flex:none}
+.dot.full{background:var(--ok)}
+.secBody{padding:2px 14px 16px; border-top:1px solid var(--line)}
+.subh{font-weight:800; margin:16px 0 8px; font-size:15.5px; color:var(--teal)}
+.subh:first-child{margin-top:10px}
+/* checks */
+.check{padding:10px 0; border-bottom:1px dashed var(--line)}
+.check:last-child{border-bottom:none}
+.check .cl{font-weight:600; margin-bottom:7px}
+.seg{display:flex; gap:6px; flex-wrap:wrap}
+.seg button{flex:1 1 auto; min-height:46px; padding:8px 10px; font:inherit; font-size:14.5px;
+  font-weight:700; border:1.5px solid var(--line); background:#fbfdfc; border-radius:10px;
+  cursor:pointer; color:var(--muted)}
+.seg button.on-ok{background:var(--okbg); border-color:var(--ok); color:var(--ok)}
+.seg button.on-bad{background:var(--badbg); border-color:var(--bad); color:var(--bad)}
+.seg button.on-leave{background:var(--leavebg); border-color:var(--leave); color:var(--leave)}
+.seg button.on-neu{background:#e6f3f0; border-color:var(--teal2); color:var(--teal)}
+.check .note{margin-top:7px}
+.check .note input{min-height:44px; font-size:15px}
+/* persons */
+.person{border:1.5px solid var(--line); border-radius:12px; padding:10px; margin:0 0 10px; background:#fbfdfc}
+.person .row1{display:grid; grid-template-columns:1.4fr 1fr; gap:8px}
+.person .row2{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px}
+.person input,.person select{min-height:46px; font-size:15.5px}
+.person .seg{margin-top:8px}
+.person .del{margin-top:8px; background:none; border:none; color:var(--bad);
+  font:inherit; font-size:13.5px; font-weight:700; cursor:pointer; padding:6px 2px; min-height:36px}
+.addBtn{width:100%; min-height:50px; border:1.5px dashed var(--teal2); color:var(--teal2);
+  background:#f2f9f7; border-radius:12px; font:inherit; font-weight:800; font-size:15px; cursor:pointer}
+/* records */
+.rec{padding:10px 0; border-bottom:1px dashed var(--line)}
+.rec .cl{font-weight:600; margin-bottom:7px}
+.chips{display:flex; flex-wrap:wrap; gap:6px}
+.chip{min-height:42px; padding:7px 13px; border:1.5px solid var(--line); border-radius:999px;
+  background:#fbfdfc; font:inherit; font-size:13.5px; font-weight:700; color:var(--muted); cursor:pointer}
+.chip.on{background:#e6f3f0; border-color:var(--teal2); color:var(--teal)}
+.chip.on.neg{background:var(--badbg); border-color:var(--bad); color:var(--bad)}
+.chip.sugg{border-style:dashed; font-weight:600; text-align:start; border-radius:12px; width:100%}
+/* buttons + bars */
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:7px; min-height:52px;
+  padding:10px 18px; border-radius:12px; border:1.5px solid var(--teal2); font:inherit;
+  font-weight:800; font-size:15.5px; cursor:pointer; background:#fff; color:var(--teal)}
+.btn.primary{background:var(--teal2); color:#fff}
+.btn.warn{border-color:var(--bad); color:var(--bad)}
+.btn:active{transform:scale(.985)}
+.btnRow{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px}
+.btnRow .btn{flex:1 1 140px}
+#bottomBar{position:fixed; inset-inline:0; bottom:0; z-index:40; background:rgba(255,255,255,.96);
+  border-top:1px solid var(--line); padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+  display:flex; gap:8px; backdrop-filter:blur(6px)}
+#bottomBar .btn{flex:1}
+.hint{font-size:13px; color:var(--muted); margin-top:8px}
+.absenceLine{display:flex; gap:8px; align-items:center; margin:0 0 8px}
+.absenceLine input{flex:1}
+.absenceLine button{background:none;border:none;color:var(--bad);font:inherit;font-weight:800;
+  cursor:pointer;min-height:44px;padding:0 6px}
+.recAuth{margin:0 0 14px}
+.recLine{display:flex; gap:8px; align-items:flex-start; margin:0 0 8px}
+.recLine textarea{flex:1; min-height:52px}
+.recLine button{background:none;border:none;color:var(--bad);font:inherit;font-weight:800;
+  cursor:pointer;min-height:44px;padding:0 6px}
+/* modal */
+.modal{position:fixed; inset:0; z-index:60; background:rgba(9,32,30,.55); display:none;
+  align-items:flex-end; justify-content:center}
+.modal.open{display:flex}
+.sheet{background:#fff; width:100%; max-width:760px; max-height:92dvh; overflow:auto;
+  border-radius:18px 18px 0 0; padding:16px}
+.sheet h2{margin:0 0 10px; font-size:18px}
+#reportText{white-space:pre-wrap; word-break:break-word; background:#fbfdfc;
+  border:1px solid var(--line); border-radius:12px; padding:14px; font:inherit;
+  font-size:15.5px; line-height:1.75; max-height:52dvh; overflow:auto}
+.conflict{border:1.5px solid var(--accent); background:#fffaf0; border-radius:12px;
+  padding:12px; margin:0 0 10px}
+.conflict .vals{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px}
+.conflict .val{border:1.5px solid var(--line); border-radius:10px; padding:10px;
+  background:#fff; cursor:pointer; font-size:14px; min-height:52px; text-align:start; font-family:inherit}
+.conflict .val.on{border-color:var(--teal2); background:#e6f3f0}
+.toast{position:fixed; bottom:104px; inset-inline:16px; z-index:70; background:var(--teal);
+  color:#fff; border-radius:12px; padding:13px 16px; font-weight:700; text-align:center;
+  display:none; box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.toast.show{display:block}
+@media print{
+  body{padding:0; background:#fff}
+  header.top,main,#bottomBar,.toast{display:none!important}
+  .modal{position:static; display:block!important; background:none}
+  .sheet{max-height:none; overflow:visible; padding:0; max-width:none}
+  .sheet .noPrint{display:none!important}
+  #reportText{max-height:none; overflow:visible; border:none; font-size:13pt; line-height:1.9}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>استمارة الزيارة التفتيشية المسائية</h1>
+  <p>تعبئة على الهاتف لكل عضو حسب محوره، ثم دمج عند المجمّع — بلا خادم</p>
+  <div class="pills"><span id="saveState">جاهز</span><span id="connState">متصل</span></div>
+</header>
+<main>
+  <section class="card focus" id="focusPanel" aria-label="لوحة التركيز"></section>
+
+  <section class="card" id="startCard">
+    <h2>البداية: من أنت وما محورك؟</h2>
+    <label class="fl" for="memberName">اسم العضو (يبقى على هذا الهاتف، ويظهر في ملف الدمج فقط لتعريف قسمك)</label>
+    <input type="text" id="memberName" placeholder="مثال: أحمد" autocomplete="name">
+    <label class="fl" style="margin-top:12px">المحور الذي ستعبّئه</label>
+    <div class="axisGrid" id="axisGrid"></div>
+    <p class="hint">أقسام محورك تظهر أولاً ومفتوحة، وبقية الأقسام متاحة مطوية إن احتجتها. قسم النظافة مشترك بين الجميع: قيّم الأماكن التي تراها أنت.</p>
+  </section>
+
+  <section class="card" id="mergeCard">
+    <h2>الإرسال والدمج</h2>
+    <div class="btnRow" style="margin-top:0">
+      <button class="btn primary" id="exportBtn" type="button">إرسال قسمي</button>
+      <button class="btn" id="copySectionBtn" type="button">نسخ نص قسمي</button>
+    </div>
+    <div class="btnRow">
+      <button class="btn" id="importBtn" type="button">استيراد أقسام الفريق</button>
+      <input type="file" id="importFile" accept=".json,application/json" multiple hidden>
+    </div>
+    <p class="hint">بعد أول فتح وأنت متصل، كل شيء يعمل أوفلاين: التعبئة والحفظ والعدّادات والتقرير والتصدير والدمج. إرسال الملف بواتساب وحده يحتاج شبكة لاحقاً.</p>
+    <p class="hint" id="mergeReport">العضو يرسل ملف قسمه للمجمّع (واتساب مثلاً)، والمجمّع يستورد الملفات هنا فتندمج. أي اختلاف على الحقل نفسه يظهر كتعارض للاختيار — لا استبدال صامت أبداً.</p>
+  </section>
+
+  <div id="sections"></div>
+
+  <section class="card">
+    <h2>زيارة جديدة</h2>
+    <p class="hint" style="margin-top:0">يمسح كل ما عُبّئ على هذا الهاتف (يبقى اسمك ومحورك). تأكد أنك أرسلت قسمك أو نسخت التقرير أولاً.</p>
+    <button class="btn warn" id="newVisitBtn" type="button" style="width:100%">بدء زيارة جديدة ومسح التعبئة</button>
+  </section>
+</main>
+
+<nav id="bottomBar">
+  <button class="btn" id="exportBtn2" type="button">إرسال قسمي</button>
+  <button class="btn primary" id="previewBtn" type="button">معاينة التقرير</button>
+</nav>
+
+<div class="modal" id="previewModal" role="dialog" aria-label="معاينة التقرير">
+  <div class="sheet">
+    <h2 class="noPrint">معاينة التقرير</h2>
+    <div id="previewFocus" class="noPrint"></div>
+    <pre id="reportText"></pre>
+    <div class="btnRow noPrint">
+      <button class="btn primary" id="copyReportBtn" type="button">نسخ النص</button>
+      <button class="btn" id="shareReportBtn" type="button">مشاركة</button>
+    </div>
+    <div class="btnRow noPrint">
+      <button class="btn" id="downloadReportBtn" type="button">تنزيل .txt</button>
+      <button class="btn" id="printReportBtn" type="button">طباعة / PDF</button>
+      <button class="btn" id="closePreviewBtn" type="button">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="conflictModal" role="dialog" aria-label="حل تعارضات الدمج">
+  <div class="sheet">
+    <h2>تعارضات الدمج — اختر القيمة المعتمدة</h2>
+    <p class="hint" style="margin-top:0">هذه الحقول عبّأها أكثر من عضو بقيم مختلفة. لن يُدمج شيء منها قبل اختيارك.</p>
+    <div id="conflictList"></div>
+    <div class="btnRow">
+      <button class="btn primary" id="applyConflictsBtn" type="button">اعتماد الاختيارات وإتمام الدمج</button>
+      <button class="btn warn" id="cancelConflictsBtn" type="button">إلغاء الدمج كله</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script>
+"use strict";
+/* ================= المخطط ================= */
+const AXES=[
+ {id:1,name:"المحور ١",desc:"الخفراء الأساسيون والأطباء والطوارئ"},
+ {id:2,name:"المحور ٢",desc:"الردهات والعمليات والأشعة"},
+ {id:3,name:"المحور ٣",desc:"المختبرات ومصرف الدم والصيدليات"},
+ {id:4,name:"المحور ٤",desc:"الإداري والهندسي والدفاع المدني"},
+ {id:0,name:"المجمّع",desc:"استيراد الأقسام والتوصيات والتقرير النهائي"}
+];
+const F=(id,label,type,extra)=>Object.assign({id,label,type:type||"text"},extra||{});
+const fields=items=>({t:"fields",items});
+const H=text=>({t:"h",text});
+const N=(id,label)=>({t:"notes",id,label});
+const C=(id,label,yes,no,notePh)=>({t:"check",id,label,notePh:notePh||null,
+  options:[{v:"y",label:"نعم",cls:"ok",s:yes},{v:"n",label:"لا",cls:"bad",s:no}]});
+const O=(id,label,options,notePh)=>({t:"check",id,label,notePh:notePh||null,
+  options:options.map(o=>({v:o[0],label:o[1],cls:o[3]||"neu",s:o[2]}))});
+const G=(id,place)=>({t:"check",id,label:"نظافة "+place,cleanPlace:place,notePh:"ملاحظة النظافة (اختياري)",
+  options:[{v:"good",label:"جيدة",cls:"ok",s:"نظافة "+place+" جيدة."},
+           {v:"bad",label:"غير جيدة",cls:"bad",s:"نظافة "+place+" غير جيدة."}]});
+const P=(id,label,extra)=>Object.assign({t:"persons",id,label},extra||{});
+const R=(id,label)=>({t:"record",id,label});
+const REC_ATTRS=[
+ {v:"maintained",label:"مدام"},{v:"documented",label:"موثق"},{v:"updated",label:"محدث"},
+ {v:"order",label:"أمر إداري حديث"},{v:"identity",label:"هوية تعريفية"},{v:"stamped",label:"مختوم"},
+ {v:"noOrder",label:"بدون أمر إداري",neg:1},{v:"noIdentity",label:"بلا هوية تعريفية",neg:1},
+ {v:"notMaintained",label:"غير مدام",neg:1}
+];
+
+const SECTIONS=[
+{id:"header",axis:0,title:"الترويسة والمقدمة",blocks:[
+ fields([
+  F("hdr1","الجهة الأولى"),F("hdr2","الجهة الثانية"),F("hdr3","الجهة الثالثة"),
+  F("hospital","المستشفى"),
+  F("basis","أساس الزيارة","select",{options:[
+    ["","— اختر —"],["directives","توجيهات المدير العام بإشراف مباشر"],
+    ["plan","الخطة السنوية لشعبة تفتيش المؤسسات الصحية الحكومية"],["free","نص حر (اكتبه بالأسفل)"]]}),
+  F("basisFree","أساس الزيارة بنص حر"),
+  F("visitDate","تاريخ الزيارة","date"),
+  F("visitTime","الساعة (مثال: 12:30 بعد منتصف الليل)")
+ ]),
+ N("headerNotes","ملاحظات إضافية في المقدمة (كل سطر بند)")
+]},
+{id:"core",axis:1,title:"الخفراء الأساسيون",blocks:[
+ P("corePeople","الخفراء الأساسيون",{doctor:true,preset:[
+   "المدير الخافر","رئيس الأطباء","المعاون الإداري الخافر",
+   "شؤون التمريض الخافر","الدفاع المدني","الصيانة"]}),
+ H("ملاحظات عامة عند الدخول"),
+ C("coreSpecTable","يوجد جدول معلن للأطباء الاختصاص؟",
+   "يوجد جدول معلن للأطباء الاختصاص.","عدم وجود جدول معلن للأطباء الاختصاص.","أين لوحظ غيابه؟"),
+ C("coreResidentTable","يوجد جدول للأطباء المقيمين الدوريين في الردهات؟",
+   "يوجد جدول للأطباء المقيمين الدوريين في الردهات.",
+   "لوحظ عدم وجود جدول للأطباء المقيمين الدوريين في الردهات."),
+ O("coreOps","صالة العمليات",[
+   ["openNone","مفتوحة، لا عمليات","صالة العمليات مفتوحة ولا توجد أي عمليات أثناء الزيارة التفتيشية.","neu"],
+   ["openOps","مفتوحة، عمليات جارية","صالة العمليات مفتوحة وتوجد عمليات أثناء الزيارة التفتيشية.","neu"],
+   ["closed","مغلقة","صالة العمليات مغلقة أثناء الزيارة التفتيشية.","bad"]],"تفاصيل العمليات"),
+ C("coreSmoking","لوحظ تدخين داخل المستشفى؟",
+   "لوحظ وجود تدخين في المستشفى{note}.","لم يُلاحظ تدخين داخل المستشفى.","الأماكن: الردهات، مصرف الدم…"),
+ N("coreNotes","ملاحظات عامة أخرى")
+]},
+{id:"specialists",axis:1,focus:true,title:"الأطباء الاختصاص — تركيز",blocks:[
+ P("specPeople","الأطباء الاختصاص الخفر",{doctor:true,kindDefault:"spec",titlePh:"الاختصاص"}),
+ P("oncallPeople","الأطباء الاختصاص (الاستدعاء)",{doctor:true,kindDefault:"spec",titlePh:"الاختصاص"}),
+ H("جداول الاختصاص وتواجد أخصائي الطوارئ"),
+ C("specTableGiven","تم تزويد الفريق بجدول الأطباء الاختصاص؟",
+   "تم تزويد الفريق بجدول الأطباء الاختصاص.","لم يتم تزويدنا بجدول للأطباء الاختصاص."),
+ C("specTablePosted","توجد جداول معلنة للأطباء الاختصاص في الردهات؟",
+   "توجد جداول معلنة للأطباء الاختصاص في الردهات.","لا توجد جداول معلنة للأطباء الاختصاص."),
+ C("emergSpecPresent","أخصائي الطوارئ الخافر متواجد؟",
+   "أخصائي الطوارئ الخافر متواجد.","أخصائي الطوارئ الخافر غير متواجد.","الاسم/الاختصاص إن عُرف"),
+ O("emergSpecOrder","أمر إداري بجداول الأطباء الاختصاص في الطوارئ",[
+   ["yes","يوجد أمر إداري","يوجد أمر إداري بجداول الأطباء الاختصاص في الطوارئ.","ok"],
+   ["draft","مسودة في الهاتف فقط","لم يتم تزويد الفريق التفتيشي بأمر إداري لجداول الأطباء الاختصاص في الطوارئ، والجدول عبارة عن مسودة في الهاتف.","bad"],
+   ["none","لا يوجد","لا يوجد أمر إداري بجداول الأطباء الاختصاص في الطوارئ.","bad"]]),
+ C("residentTablesWard","توجد جداول خفارات الأطباء الدوريين والمقيمين في الردهة؟",
+   "توجد جداول خفارات الأطباء الدوريين والمقيمين في الردهة.",
+   "لوحظ عدم وجود جداول تخص خفارات الأطباء الدوريين والمقيمين في الردهة."),
+ N("specNotes","ملاحظات أخرى عن الاختصاص")
+]},
+{id:"residents",axis:1,focus:true,title:"الأطباء المقيمون — تركيز",blocks:[
+ P("residentPeople","المقيمون بحسب المكان",{doctor:true,place:true,kindDefault:"junior",
+   titlePh:"الاختصاص/القسم",placePh:"المكان: جراحة طوارئ، باطنية طوارئ، ردهة…"}),
+ N("residentNotes","ملاحظات أخرى عن المقيمين")
+]},
+{id:"cleanliness",axis:0,focus:true,title:"نظافة المستشفى — تركيز (مشترك)",blocks:[
+ G("clEmergency","ردهة الطوارئ"),G("clEmergWards","ردهات الطوارئ الفرعية"),
+ G("clWards","الردهات"),G("clLab","المختبر"),G("clDrawRoom","غرفة سحب الدم"),
+ G("clBlood","مصرف الدم"),G("clPharmacy","الصيدليات"),
+ G("clCorridors","الممرات الداخلية والخارجية"),G("clHospital","المستشفى عموماً"),
+ P("cleanExtra","أماكن إضافية قيّمت نظافتها",{cleanExtra:true}),
+ H("مؤشرات النظافة والتدخين والنفايات"),
+ C("clButts","وجود أعقاب سجائر؟",
+   "وجود أعقاب سجائر{note}.","لا وجود لأعقاب سجائر في الأماكن المفحوصة.","الأماكن: الممرات، صيدلية الطوارئ…"),
+ C("clSmokingUnits","تدخين داخل الوحدات/الردهات؟",
+   "لوحظ وجود تدخين{note}.","لم يُلاحظ تدخين داخل الوحدات والردهات.","الوحدات: الطوارئ، مصرف الدم…"),
+ C("clWaste","يتم عزل النفايات الطبية عن الاعتيادية؟",
+   "يتم عزل النفايات الطبية عن الاعتيادية.","لوحظ عدم عزل النفايات الطبية عن الاعتيادية.","المكان"),
+ C("clSafetyBox","توفر safety box لعزل النفايات الجارحة؟",
+   "توفر safety box لعزل النفايات الجارحة.","عدم توفر safety box لعزل النفايات الجارحة.","المكان"),
+ C("clFridges","الثلاجات نظيفة؟","الثلاجة نظيفة.","الثلاجة غير نظيفة.","أي ثلاجة؟"),
+ C("clServicesFollow","مسؤول الخدمات يتابع مستوى نظافة المستشفى؟",
+   "مسؤول الخدمات يتابع مستوى نظافة المستشفى.",
+   "لوحظ ضعف متابعة مسؤول الخدمات لمستوى نظافة المستشفى.","تفاصيل"),
+ N("cleanNotes","ملاحظات نظافة أخرى")
+]},
+{id:"emergency",axis:1,title:"الطوارئ وردهاتها",blocks:[
+ P("emergHeads","مسؤول ورديف الطوارئ",{preset:["مسؤول الطوارئ الخافر","رديف مسؤول الطوارئ الخافر"]}),
+ C("emergHeadOrder","يوجد أمر إداري خاص بمسؤول ورديف الطوارئ؟",
+   "يوجد أمر إداري خاص بمسؤول ورديف الطوارئ.","لا يوجد أمر إداري خاص بمسؤول ورديف الطوارئ."),
+ P("emergShiftHead","مسؤول وجبة تمريض الطوارئ",{preset:["مسؤول وجبة تمريض الطوارئ"]}),
+ fields([F("emergNurseCount","عدد الكادر التمريضي المتواجد","number"),
+         F("emergLeaveCount","عدد المجازين","number")]),
+ P("emergLeavePeople","المجازون (الاسم والعنوان)",{statusDefault:"leave"}),
+ C("emergSwap","يوجد تبديل في الوجبة الخافرة؟",
+   "يوجد تبديل في الوجبة الخافرة{note}.","لا يوجد تبديل في الوجبة الخافرة.","من بدّل بمن؟"),
+ C("emergUniform","الكادر ملتزم بالزي الرسمي؟",
+   "الكادر ملتزم بالزي الرسمي.","الكادر غير ملتزم بالزي الرسمي.","تفاصيل"),
+ C("emergBadge","جميع الكادر ملتزم بارتداء الباج التعريفي؟",
+   "الكادر ملتزم بارتداء الباج التعريفي.","عدم التزام جميع الكادر بارتداء الباج التعريفي.","تفاصيل"),
+ H("الأسرة"),
+ fields([F("bedsIntF","باطنية نساء","number"),F("bedsIntM","باطنية رجال","number"),
+         F("bedsSurgF","جراحة نساء","number"),F("bedsSurgM","جراحة رجال","number"),
+         F("bedsTriage","ترياج","number")]),
+ N("emergShortage","نقص المستلزمات (كل سطر مستلزم: جبسون، بلاستر، باندج، شاش…)"),
+ H("كارتات المرضى والأجهزة والأوكسجين"),
+ O("emergCards","كارتات المرضى في الطوارئ وتوثيقها",[
+   ["good","توثيق جيد","تم الاطلاع على كارتات المرضى في الطوارئ وكان التوثيق فيها جيداً{note}.","ok"],
+   ["weak","توثيق ضعيف","تم الاطلاع على كارتات المرضى في الطوارئ ولوحظ ضعف التوثيق فيها{note}.","bad"]],
+   "ختم المقيم/الدوري/الاختصاص موجود؟"),
+ fields([F("dcTotal","عدد أجهزة DC shock","number"),F("dcBad","غير الصالح منها","number")]),
+ C("emergOxygen","يوجد أوكسجين مركزي مع قناني احتياط؟",
+   "وجود أوكسجين مركزي مع وجود قناني احتياط.","لا يوجد أوكسجين مركزي أو لا توجد قناني احتياط.","تفاصيل"),
+ H("عربة الإنقاذ"),
+ C("cartOrder","يوجد أمر إداري بمسؤول عربة الإنقاذ وهو محدث؟",
+   "يوجد أمر إداري بمسؤول عربة الإنقاذ وهو محدث.","لا يوجد أمر إداري محدث بمسؤول عربة الإنقاذ.","تفاصيل"),
+ C("cartList","توجد قائمة الأدوية والمستلزمات في العربة؟",
+   "توجد قائمة الأدوية والمستلزمات في عربة الإنقاذ في ردهة الطوارئ.",
+   "لا توجد قائمة أدوية ومستلزمات في عربة الإنقاذ."),
+ C("cartCount","جرد أدوية العربة مطابق؟",
+   "تم جرد الأدوية في عربة الإنقاذ وكانت متطابقة.","تم جرد الأدوية في عربة الإنقاذ ولوحظ عدم تطابقها.","النواقص"),
+ C("cartComp","التعويض يتم من قبل الصيدلي مع توقيعه وختمه؟",
+   "يتم تعويض عربة الإنقاذ من قبل الصيدلي، ويوجد توقيع وختم الصيدلي عند التعويض.",
+   "لوحظ خلل في تعويض عربة الإنقاذ أو في توقيع وختم الصيدلي عند التعويض.","تفاصيل"),
+ R("recCart","سجل عربة الإنقاذ"),
+ H("جدول التمريض"),
+ C("emergNurseTable","جدول الملاك التمريضي الخافر معلن في لوحة الإعلانات ومحدث؟",
+   "يوجد جدول معلن للملاك التمريضي الخافر في لوحة الإعلانات وهو محدث.",
+   "لا يوجد جدول معلن محدث للملاك التمريضي الخافر في لوحة الإعلانات.","تفاصيل"),
+ C("emergNurseTableCopy","الجدول موجود مع المعاون الإداري وتم أخذ نسخة منه؟",
+   "جدول الملاك التمريضي موجود مع المعاون الإداري وتم أخذ نسخة منه.",
+   "لم يتم تزويد الفريق بنسخة من جدول الملاك التمريضي.","تفاصيل"),
+ H("سجلات الطوارئ"),
+ R("recEmergShift","سجل كشف الخفارة (موحد)"),
+ fields([F("recEmergShiftPlace","مكان سجل كشف الخفارة الموحد")]),
+ R("recEmergHandover","سجل الاستلام والتسليم العام"),
+ R("recMinorOpsHandover","سجل الاستلام والتسليم — العمليات الصغرى"),
+ R("recMinorOpsVisitors","سجل مراجعي العمليات الصغرى"),
+ R("recSurgMVisitors","سجل مراجعي جراحة رجال"),
+ R("recSurgMHandover","سجل الاستلام والتسليم — جراحة رجال"),
+ R("recSurgFVisitors","سجل مراجعي جراحة نساء"),
+ R("recSurgFHandover","سجل الاستلام والتسليم — جراحة نساء"),
+ R("recIntFVisitors","سجل مراجعي باطنية نساء"),
+ R("recIntFHandover","سجل الاستلام والتسليم — باطنية نساء"),
+ R("recIntMVisitors","سجل مراجعي باطنية رجال"),
+ R("recIntMHandover","سجل الاستلام والتسليم — باطنية رجال"),
+ R("recTriageVisitors","سجل مراجعي الترياج"),
+ R("recTriageHandover","سجل الاستلام والتسليم — الترياج"),
+ R("recXrayVisitors","سجل مراجعي أشعة الطوارئ"),
+ R("recXrayHandover","سجل الاستلام والتسليم — أشعة الطوارئ"),
+ H("ردهة طوارئ جراحة رجال ونساء"),
+ P("emergSurgDoctors","الأطباء",{doctor:true,kindDefault:"junior"}),
+ P("emergSurgNurses","الملاك التمريضي",{}),
+ C("emergSurgOxygen","أوكسجين مركزي؟","يوجد أوكسجين مركزي.","لا يوجد أوكسجين مركزي."),
+ C("emergSurgSupplies","المستلزمات الطبية متوفرة (شراشف وكفوف)؟",
+   "توفر المستلزمات الطبية من شراشف وكفوف.","عدم توفر المستلزمات الطبية.","النواقص"),
+ C("emergSurgDevices","جميع الأجهزة تعمل؟","جميع الأجهزة تعمل.",
+   "لوحظ عدم عمل بعض الأجهزة{note}.","الجهاز العاطل: DC shock…"),
+ R("recEmergSurg","سجل الاستلام والتسليم — جراحة الطوارئ"),
+ H("ردهة الباطنية رجال ونساء (طوارئ)"),
+ P("emergIntDoctors","الأطباء",{doctor:true,kindDefault:"junior"}),
+ P("emergIntNurses","الملاك التمريضي",{}),
+ C("emergIntOxygen","أوكسجين مركزي؟","يوجد أوكسجين مركزي.","لا يوجد أوكسجين مركزي."),
+ C("emergIntSupplies","المستلزمات الطبية متوفرة (شراشف وكفوف)؟",
+   "توفر المستلزمات الطبية من شراشف وكفوف.","عدم توفر المستلزمات الطبية.","النواقص"),
+ C("emergIntDevices","جميع الأجهزة تعمل؟","جميع الأجهزة تعمل.",
+   "لوحظ عدم عمل بعض الأجهزة{note}.","الجهاز العاطل"),
+ R("recEmergInt","سجل الاستلام والتسليم — باطنية الطوارئ"),
+ H("العمليات الصغرى"),
+ P("minorOpsDoctors","الأطباء",{doctor:true}),
+ P("minorOpsNurses","الملاك التمريضي",{}),
+ C("minorOpsOxygen","أوكسجين مركزي؟","يوجد أوكسجين مركزي.","لا يوجد أوكسجين مركزي."),
+ C("minorOpsSupplies","المستلزمات الطبية متوفرة (شراشف وكفوف)؟",
+   "توفر المستلزمات الطبية من شراشف وكفوف.","عدم توفر المستلزمات الطبية.","النواقص"),
+ C("minorOpsSets","السيتات الجراحية متوفرة؟","توفر السيتات الجراحية.","عدم توفر السيتات الجراحية.","النواقص"),
+ C("minorOpsDevices","جميع الأجهزة تعمل؟","جميع الأجهزة تعمل.",
+   "لوحظ عدم عمل بعض الأجهزة{note}.","الجهاز العاطل"),
+ R("recMinorOpsPatients","سجل مرضى العمليات الصغرى"),
+ N("emergencyNotes","ملاحظات طوارئ أخرى")
+]},
+{id:"wards",axis:2,title:"الردهات",blocks:[
+ H("CCU"),P("wardCcu","الملاك",{doctor:true,preset:["الطبيب المعالج","الصيدلي السريري","الممرضون"]}),
+ H("باطنية رجال"),P("wardIntM","الملاك",{doctor:true,preset:["الطبيب المعالج","الصيدلي السريري","الممرضون"]}),
+ H("جراحة رجال"),P("wardSurgM","الملاك",{doctor:true,preset:["الطبيب المعالج","الصيدلي السريري","الممرضون"]}),
+ H("باطنية نساء"),P("wardIntF","الملاك",{doctor:true,preset:["الطبيب المعالج","الصيدلي السريري","الممرضون"]}),
+ H("الردهة العصبية"),P("wardNeuro","الملاك",{doctor:true,preset:["الطبيب المعالج","الصيدلي السريري","الممرضون"]}),
+ H("RCU"),P("wardRcu","الملاك",{doctor:true,preset:["الطبيب المعالج","الصيدلي السريري","الممرضون","تقني تخدير"]}),
+ H("ردهة غسيل الكلى"),P("wardDialysis","الملاك",{doctor:true,preset:["الطبيب المعالج","الصيدلي السريري","أمين مخزن المواد"]}),
+ C("dialysisHours","عمليات غسيل الكلى تنتهي مساءً والوحدات مهيأة لحالة طارئة؟",
+   "تنتهي عمليات غسيل الكلى في الساعة السادسة مساءً وتبقى الوحدات مهيأة في حالة قدوم حالة طارئة.",
+   "لوحظ عدم تهيئة وحدات غسيل الكلى لحالة طارئة بعد انتهاء العمليات.","ساعة الانتهاء/تفاصيل"),
+ H("الجناح الخاص"),P("wardPrivate","الملاك",{doctor:true,preset:["الطبيب المعالج","الصيدلي السريري","الممرضون"]}),
+ H("ردهة إضافية"),P("wardExtra","الملاك (اكتب اسم الردهة في العنوان)",{doctor:true,place:true,placePh:"اسم الردهة"}),
+ H("بنود مشتركة للردهات"),
+ C("wardsOrders","توجد أوامر إدارية بتسمية الخفراء (صيادلة سريريون وأطباء وممرضون)؟",
+   "وجود الأوامر الإدارية الخاصة بتسمية الخفراء من الصيادلة السريريين والأطباء والممرضين.",
+   "عدم وجود أوامر إدارية خاصة بتسمية الخفراء في الردهات.","النواقص"),
+ C("wardsUniformBadge","جميع الكوادر ملتزمة بالزي الرسمي والباج التعريفي؟",
+   "جميع الكوادر ملتزمة بالزي الرسمي والباج التعريفي.",
+   "لوحظ عدم التزام بعض الكوادر بالزي الرسمي والباج التعريفي.","الردهات/التفاصيل"),
+ N("wardsNotes","ملاحظات الردهات (إغلاق باب ردهة، تربيت طبلات، غرفة صيدلية سريرية…)")
+]},
+{id:"operations",axis:2,title:"العمليات الطارئة",blocks:[
+ P("opsDoctor","الطبيب",{doctor:true,kindDefault:"spec"}),
+ P("opsNurses","الملاك التمريضي",{}),
+ P("opsAnesthesia","ملاك التخدير",{}),
+ C("opsDuring","توجد عمليات أثناء الزيارة التفتيشية؟",
+   "توجد عمليات أثناء الزيارة التفتيشية{note}.","لا توجد عمليات أثناء الزيارة التفتيشية.","نوع العملية"),
+ C("opsRecords","السجلات مدامة وموثقة؟",
+   "تم الاطلاع على السجلات وكانت مدامة وموثقة.","لوحظ أن السجلات غير مدامة أو غير موثقة.","تفاصيل"),
+ N("opsNotes","ملاحظات العمليات")
+]},
+{id:"radiology",axis:2,title:"الأشعة والمفراس وباصات الطوارئ",blocks:[
+ H("أشعة الطوارئ"),
+ fields([F("xrayOrderMonth","أمر إداري لجدول خفارة شهر (اكتب الشهر)")]),
+ P("xrayPeople","الملاك المتواجد",{}),
+ C("xrayDevices","جميع الأجهزة تعمل؟","جميع الأجهزة تعمل.",
+   "لوحظ عدم عمل بعض الأجهزة{note}.","الجهاز العاطل"),
+ C("xrayUniformBadge","الملاك ملتزم بالزي والباج التعريفي؟",
+   "التزام الملاك بارتداء الزي والباج التعريفي.","عدم التزام الملاك بارتداء الزي والباج التعريفي."),
+ C("xrayCrFilms","أفلام أشعة CR متوفرة؟","توفر أفلام أشعة CR.","لوحظ عدم توفر أفلام أشعة CR."),
+ C("xrayDrFilms","أفلام أشعة DR متوفرة؟","توفر أفلام أشعة DR.","لوحظ عدم توفر أفلام أشعة DR."),
+ C("xrayRecords","سجلات المرضى والمراجعين مدامة وموثقة؟",
+   "تم الاطلاع على سجلات المرضى والمراجعين وكانت مدامة وموثقة.",
+   "لوحظ أن سجلات المرضى والمراجعين غير مدامة أو غير موثقة.","تفاصيل"),
+ H("المفراس الحلزوني"),
+ P("ctPeople","الخافر",{preset:["خافر المفراس الحلزوني"]}),
+ H("باصات الطوارئ"),
+ P("ticketsPeople","الملاك",{}),
+ R("recTickets","سجل باصات الطوارئ"),
+ N("radiologyNotes","ملاحظات الأشعة والمفراس والباصات")
+]},
+{id:"labs",axis:3,title:"المختبرات وسحب الدم",blocks:[
+ H("مختبر الطوارئ"),
+ fields([F("labEmergRooms","يتكون المختبر من (عدد الغرف)","number"),
+         F("labEmergTotal","العدد الكلي للملاك","number"),
+         F("labEmergOrderMonth","أمر إداري معلن لجدول خفارة شهر (اكتب الشهر)")]),
+ P("labEmergHead","مسؤول الشفت",{preset:["مسؤول الشفت"]}),
+ P("labEmergPeople","الملاك",{}),
+ P("labDrawPeople","سحب الدم",{}),
+ C("labEmergAbsence","يوجد غياب في الملاك؟",
+   "يوجد غياب في ملاك مختبر الطوارئ{note}.","لا يوجد غياب في ملاك مختبر الطوارئ.","الأسماء/الأسباب"),
+ C("labEmergSwap","يوجد تبديل خفارة؟",
+   "يوجد تبديل خفارة في مختبر الطوارئ{note}.","لا يوجد تبديل خفارة في مختبر الطوارئ.","من بدّل بمن؟"),
+ C("labEmergUniformBadge","الملاك ملتزم بالزي والباج التعريفي؟",
+   "التزام الملاك بارتداء الزي والباج التعريفي.","لوحظ عدم التزام الملاك بارتداء الزي والباج التعريفي."),
+ R("recLabEmergShift","سجل كشف الخفارة — مختبر الطوارئ"),
+ R("recLabEmergHandover","سجل الاستلام والتسليم — مختبر الطوارئ"),
+ R("recLabEmergVisitors","سجل المراجعين — مختبر الطوارئ"),
+ C("labEmergDevices","جميع الأجهزة صالحة للعمل المختبري؟",
+   "جميع الأجهزة صالحة للعمل المختبري{note}.","لوحظ عدم صلاحية بعض الأجهزة للعمل المختبري{note}.",
+   "عدا جهاز…"),
+ C("labEmergSolutions","جميع المحاليل والفحوصات المختبرية متوفرة؟",
+   "توفر جميع المحاليل والفحوصات المختبرية.","عدم توفر بعض المحاليل أو الفحوصات المختبرية.","النواقص"),
+ C("labEmergSupplies","جميع المستلزمات المختبرية متوفرة؟",
+   "توفر جميع المستلزمات المختبرية.","عدم توفر بعض المستلزمات المختبرية.","النواقص"),
+ C("labEmergFridge","ثلاجة حفظ المواد مزودة بجدول محتويات وجارت درجات حرارة؟",
+   "ثلاجة حفظ المواد المختبرية مزودة بجدول محتويات الثلاجة وجارت درجات الحرارة.",
+   "ثلاجة حفظ المواد المختبرية غير مزودة بجدول محتويات أو جارت درجات حرارة.","تفاصيل"),
+ fields([F("labDrawChairs","عدد كراسي سحب الدم","number")]),
+ C("labDrawSupplies","مستلزمات سحب الدم متوفرة؟",
+   "توفر مستلزمات سحب الدم.","عدم توفر مستلزمات سحب الدم.","النواقص"),
+ H("سحب الردهات"),
+ fields([F("wardDrawOrderMonth","أمر إداري للملاك الخافر لشهر (اكتب الشهر)")]),
+ P("wardDrawPeople","الملاك",{}),
+ R("recWardDraw","سجل كشف الخفارة والاستلام والتسليم — سحب الردهات"),
+ C("wardDrawSupplies","مستلزمات سحب الدم متوفرة؟",
+   "توفر مستلزمات سحب الدم.","عدم توفر مستلزمات سحب الدم.","النواقص"),
+ H("المختبر الرئيسي"),
+ fields([F("labMainOrderMonth","أمر إداري معلن لجدول خفارة شهر (اكتب الشهر)")]),
+ P("labMainPeople","الملاك",{}),
+ C("labMainAbsence","يوجد غياب؟",
+   "يوجد غياب في ملاك المختبر الرئيسي{note}.","لا يوجد غياب في ملاك المختبر الرئيسي.","الأسماء/إجازة"),
+ C("labMainSwap","يوجد تبديل خفارة؟",
+   "يوجد تبديل خفارة في المختبر الرئيسي{note}.","لا يوجد تبديل خفارة في المختبر الرئيسي.","من بدّل بمن؟"),
+ R("recLabMainShift","سجل كشف الخفارة — المختبر الرئيسي"),
+ R("recLabMainHandover","سجل الاستلام والتسليم — المختبر الرئيسي"),
+ C("labMainDevices","جميع الأجهزة صالحة للعمل المختبري؟",
+   "جميع الأجهزة صالحة للعمل المختبري{note}.","لوحظ عدم صلاحية بعض الأجهزة للعمل المختبري{note}.",
+   "عدا جهاز…"),
+ C("labMainLight","إنارة المختبر الرئيسي تعمل؟",
+   "إنارة المختبر الرئيسي تعمل.","لوحظ أن إنارة المختبر الرئيسي مطفأة."),
+ C("labMainDoors","باب المختبر الرئيسي وأبواب وحداته مفتوحة؟",
+   "باب المختبر الرئيسي وأبواب الوحدات فيه مفتوحة.",
+   "لوحظ أن باب المختبر الرئيسي وأبواب الوحدات فيه مغلقة."),
+ C("labMainUniformBadge","الملاك ملتزم بالزي والباج التعريفي؟",
+   "التزام الملاك بارتداء الزي والباج التعريفي.","لوحظ عدم التزام الملاك بارتداء الزي والباج التعريفي."),
+ C("labMainEvening","يتم استلام المراجعين مساءً حسب المواد المتوفرة من كادر سحب دم الردهات؟",
+   "يتم استلام المراجعين وحسب المواد المتوفرة مساءً من قبل كادر سحب دم الردهات.",
+   "لا يتم استلام المراجعين مساءً في المختبر الرئيسي.","تفاصيل"),
+ N("labsNotes","ملاحظات المختبرات")
+]},
+{id:"blood",axis:3,title:"مصرف الدم",blocks:[
+ fields([F("bloodOrderMonth","جدول خفارة شهر (اكتب الشهر)")]),
+ P("bloodPeople","الملاك المختبري",{}),
+ C("bloodAbsence","يوجد غياب؟","يوجد غياب في ملاك مصرف الدم{note}.",
+   "لا يوجد غياب في ملاك مصرف الدم.","الأسماء"),
+ C("bloodUniformBadge","الكادر ملتزم بالزي والباج التعريفي؟",
+   "الكادر ملتزم بالزي والباج التعريفي.","الكادر غير ملتزم بالزي والباج التعريفي."),
+ C("bloodMaterials","المواد والمحاليل متوفرة وضمن فترة الصلاحية؟",
+   "المواد والمحاليل متوفرة وضمن فترة الصلاحية.",
+   "لوحظ نقص أو نفاد صلاحية بعض المواد والمحاليل.","تفاصيل"),
+ C("bloodDevices","جميع الأجهزة صالحة للعمل؟","جميع الأجهزة صالحة للعمل.",
+   "لوحظ عدم صلاحية بعض الأجهزة للعمل{note}.","الجهاز العاطل"),
+ C("bloodDeviceCards","توجد بطاقات تعريفية على الأجهزة؟",
+   "وجود بطاقات تعريفية على الأجهزة.","عدم وجود بطاقات تعريفية على الأجهزة."),
+ C("bloodFridge","ثلاجة حفظ قناني الدم مزودة بمحارير وبها نظام إنذار؟",
+   "توفر ثلاجة حفظ قناني الدم مزودة بمحارير وبها نظام إنذار.",
+   "ثلاجة حفظ قناني الدم غير مزودة بمحارير أو لا يوجد بها نظام إنذار.","تفاصيل"),
+ C("bloodPlasma","توجد ثلاجات حفظ بلازما الدم؟",
+   "وجود ثلاجات حفظ بلازما الدم.","عدم وجود ثلاجات حفظ بلازما الدم."),
+ C("bloodAutoclave","يتوفر أوتوكليف صالح للعمل؟",
+   "توفر أوتوكليف صالح للعمل.","عدم توفر أوتوكليف صالح للعمل."),
+ C("bloodTempTable","جدول متابعة درجات الحرارة كل ساعتين على مدار ٢٤ ساعة؟",
+   "توفر جدول متابعة درجات الحرارة للمجمدات والثلاجات الخاصة بمصرف الدم كل ساعتين وعلى مدار ٢٤ ساعة.",
+   "عدم توفر جدول متابعة درجات الحرارة للمجمدات والثلاجات الخاصة بمصرف الدم.","تفاصيل"),
+ C("bloodTempRecord","يتم تسجيل درجات حرارة المجمدات والثلاجات؟",
+   "يتم تسجيل درجات الحرارة للمجمدات والثلاجات الخاصة بمصرف الدم.",
+   "لا يتم تسجيل درجات الحرارة للمجمدات والثلاجات الخاصة بمصرف الدم.","تفاصيل"),
+ C("bloodThermometers","توجد محارير للثلاجة والمجمدة لحفظ الدم ومشتقاته؟",
+   "وجود محارير للثلاجة والمجمدة لحفظ الدم ومشتقاته.",
+   "عدم وجود محارير للثلاجة والمجمدة لحفظ الدم ومشتقاته."),
+ C("bloodAlarm","يتوفر نظام إنذار لدرجات حرارة ثلاجات قناني الدم؟",
+   "توفر نظام إنذار لدرجات الحرارة لثلاجات حفظ قناني الدم.",
+   "عدم توفر نظام إنذار لدرجات الحرارة لثلاجات حفظ قناني الدم."),
+ C("bloodAntigen","يوجد محرار في ثلاجة حفظ الأنتيجينات؟",
+   "وجود محرار في ثلاجة حفظ الأنتيجينات.","عدم وجود محرار في ثلاجة حفظ الأنتيجينات."),
+ C("bloodExpiry","يتم حفظ الدم ومشتقاته حسب النفاذ؟",
+   "يتم حفظ الدم ومشتقاته حسب النفاذ.","لا يتم حفظ الدم ومشتقاته حسب النفاذ.","تفاصيل"),
+ H("سجلات مصرف الدم"),
+ R("recBloodShift","سجل كشف الخفارة"),R("recBloodHandover","سجل الاستلام والتسليم"),
+ R("recBloodBalance","سجل الرصيد اليومي"),R("recBloodTests","سجلات الفحوصات اليومية"),
+ R("recBloodDestroy","سجل إتلاف قناني الدم"),
+ C("bloodCount","جرد قناني الدم ومشتقاته مطابق؟",
+   "تم جرد قناني الدم ومشتقاته وكانت متطابقة.",
+   "تم جرد قناني الدم ومشتقاته ولوحظ عدم تطابقها.","الفروقات"),
+ N("bloodNotes","ملاحظات مصرف الدم")
+]},
+{id:"pharmacy",axis:3,title:"الصيدليات",blocks:[
+ H("صيدلية الطوارئ"),P("pharmEmerg","الملاك",{}),
+ H("غسيل الكلى"),P("pharmDialysis","الملاك",{}),
+ H("الجناح الخاص"),P("pharmPrivate","الملاك",{}),
+ H("الصيدلية السريرية"),P("pharmClinical","الملاك",{}),
+ H("الصيدلية الداخلية"),P("pharmInternal","الملاك",{}),
+ H("الصيدلية الداخلية / جناح خاص"),P("pharmInternalPrivate","الملاك",{}),
+ H("بنود الصيدلية"),
+ C("pharmStay","الملاك ملتزم بالبقاء في الوحدة؟",
+   "الملاك ملتزم بالبقاء في الوحدة.","لوحظ عدم الالتزام بالبقاء في الوحدة.","الوحدة"),
+ C("pharmUniformBadge","الكادر ملتزم بالزي الرسمي والباج التعريفي؟",
+   "التزام الكادر بالزي الرسمي والباج التعريفي.",
+   "لوحظ عدم التزام الكادر بارتداء الزي والباج التعريفي.","الوحدات"),
+ C("pharmSigns","توجد علامات دلالة للمواد مثبتة في الدواليب؟",
+   "وجود علامات دلالة للمواد مثبتة في الدواليب.","عدم وجود علامات دلالة للمواد في الدواليب.","الوحدة"),
+ C("pharmAvailableList","توجد قائمة بالمواد والأدوية المتوفرة؟",
+   "وجود قائمة بالمواد المتوفرة والمستلزمات.","عدم وجود قائمة بالمواد المتوفرة والمستلزمات.","الوحدة"),
+ C("pharmDispenseList","توجد قائمة صرف أدوية؟",
+   "وجود قائمة صرف الأدوية.","عدم وجود قائمة صرف الأدوية.","الوحدة"),
+ C("pharmTicketsStamped","الباصات العلاجية مختومة؟",
+   "تم الاطلاع على الباصات وكانت مختومة.","لوحظ أن بعض الباصات العلاجية غير مختومة.","تفاصيل"),
+ O("pharmTicketOrder","تنظيم الباص العلاجي من قبل الأطباء",[
+   ["good","منظم أصولياً","يتم تنظيم الباص العلاجي من قبل الأطباء بشكل أصولي.","ok"],
+   ["weak","غير منظم أصولياً","لوحظ عدم تنظيم الباص العلاجي من قبل الأطباء بشكل أصولي{note}.","bad"]],
+   "يفقد التشخيص/العمر/الجنس/التوقيع…"),
+ C("pharmTramadol","صرف الترامادول بباص مختوم من الطبيب وبيد الصيدلي للمريض؟",
+   "يتم صرف الترامادول عن طريق باص مختوم من الطبيب ويتم سحب الدواء من قبل الصيدلي وتسليمه إلى المرضى.",
+   "لوحظ خلل في آلية صرف الترامادول.","تفاصيل"),
+ C("pharmShockCabinet","يتم تزويد دولاب الصدمة من قبل صيادلة الدوام الصباحي؟",
+   "يتم تزويد دولاب الصدمة من قبل صيادلة الدوام الصباحي.",
+   "لوحظ خلل في تزويد دولاب الصدمة.","النواقص"),
+ C("pharmClinicalTabs","الصيادلة السريريون ملتزمون بالتربيت داخل طبلات المرضى؟",
+   "التزام الصيادلة السريريين بالتربيت داخل الطبلات الخاصة بالمرضى.",
+   "لوحظ عدم التزام بعض الصيادلة السريريين بالتربيت في الطبلات العلاجية الخاصة بالمرضى.","الردهة/الوحدة"),
+ O("pharmDispenseRoute","آلية تجهيز المرضى بالأدوية",[
+   ["clinical","عبر الصيدلي السريري","يتم تجهيز المرضى عن طريق الصيدلي السريري وفق الضوابط.","ok"],
+   ["direct","مباشرة من الداخلية/الشباك","لوحظ تجهيز المرضى من الصيدلية الداخلية مباشرة وعدم المرور بالصيدلي السريري واقتصاره على التربيت داخل الطبلة الخاصة بالمرضى.","bad"]],
+   "تفاصيل"),
+ C("pharmSingleVial","تُفتح فيالة واحدة من الإنسولين والهيبارين والثانية بعد نفاذ الأولى؟",
+   "يتم فتح فيالة واحدة من مادة الإنسولين والهيبارين لتصرف إلى المرضى ويتم فتح الثانية بعد نفاذ الأولى حسب الضوابط.",
+   "لوحظ فتح أكثر من فيالة من الإنسولين أو الهيبارين خلافاً للضوابط.","تفاصيل"),
+ C("pharmAlbumin","صرف الألبومين والمواد باهظة الثمن باستمارة خاصة أصولياً؟",
+   "يتم صرف الألبومين بشكل أصولي بتنظيم الاستمارة الخاصة بالمواد باهظة الثمن.",
+   "لوحظ خلل في تنظيم استمارة صرف المواد باهظة الثمن.","المواد/التفاصيل"),
+ C("pharmChart","يتم تنظيم جارت صرف المواد/المصروف اليومي؟",
+   "يتم تنظيم جارت صرف المواد في الصيدلية الداخلية والداخلية خاص.",
+   "لوحظ عدم تنظيم جارت صرف المواد.","الوحدة"),
+ C("pharmChartDated","الجارت معلّم بتاريخ ويوم الخفارة؟",
+   "الجارت معلّم بتاريخ ويوم الخفارة.","لوحظ عدم تعليم الجارت بتاريخ ويوم الخفارة.","الوحدة"),
+ C("pharmEndOrder","يتم تنظيم طلبية نهاية المناوبة وتسلم للملاك الصباحي؟",
+   "يتم تنظيم طلبية نهاية المناوبة وتسلم إلى الملاك الصباحي.",
+   "لوحظ عدم تنظيم طلبية نهاية المناوبة.","تفاصيل"),
+ N("pharmOrders","الأوامر الإدارية بتكليف الخفراء (الوحدة والعدد والتاريخ، كل سطر أمر)"),
+ fields([F("pharmShiftSystem","نظام الشفت/ساعات الخفارة")]),
+ C("pharmClinicalShortage","توجد شحة في الكوادر الصيدلانية بالسريرية؟",
+   "لوحظ وجود شحة في الكوادر الصيدلانية ضمن وحدة الصيدلية السريرية مما اضطر إلى تكليف الصيدلي بأكثر من ردهة.",
+   "لا توجد شحة في الكوادر الصيدلانية ضمن وحدة الصيدلية السريرية.","تفاصيل"),
+ N("pharmShortage","نقص المستلزمات الطبية الضرورية (كل سطر مستلزم)"),
+ C("pharmKettle","توجد غلاية داخل الوحدة؟",
+   "لوحظ وجود غلاية داخل الوحدة{note}.","لا توجد غلاية داخل الوحدات المفحوصة.","الوحدة"),
+ N("pharmacyNotes","ملاحظات صيدلية أخرى")
+]},
+{id:"infection",axis:4,title:"مكافحة العدوى",blocks:[
+ C("infectionTable","يوجد جدول خفارات لمكافحة العدوى؟",
+   "يوجد جدول خفارات لوحدة مكافحة العدوى.","لا يوجد جدول خفارات لوحدة مكافحة العدوى.","تفاصيل"),
+ fields([F("infectionHours","دوام الوحدة ونهايته (مثال: ينتهي الساعة الثانية عشرة مساءً)")]),
+ N("infectionNotes","ملاحظات مكافحة العدوى")
+]},
+{id:"admin",axis:4,title:"المحور الإداري",blocks:[
+ P("adminHead","الخافر الإداري",{preset:["الخافر الإداري"]}),
+ C("adminTables","تم تزويد الخافر الإداري بجداول الخفارات؟",
+   "تم تزويد الخافر الإداري بجداول الخفارات.",
+   "لم يتم تزويد الخافر الإداري بالعديد من جداول الخفارات.","النواقص"),
+ C("adminBadge","الكادر الخافر ملتزم بارتداء الباج التعريفي؟",
+   "الكادر الخافر ملتزم بارتداء الباج التعريفي.",
+   "عدم ارتداء الباج التعريفي من قبل أغلب الكادر الخافر.","تفاصيل"),
+ H("وحدة الوفيات"),
+ P("deathsPeople","الملاك",{}),
+ C("deathsCabinet","توجد خزانة لحفظ الاستمارات في وحدة الوفيات؟",
+   "توجد خزانة لحفظ الاستمارات في وحدة الوفيات.",
+   "وحدة الوفيات ليس فيها خزانة لحفظ الاستمارات، وتحفظ بشكل عشوائي.","تفاصيل"),
+ H("الإحصاء المسائي"),
+ P("statsPeople","الملاك",{}),
+ R("recStats","سجل الإحصاء المسائي"),
+ H("الاستعلامات"),
+ P("inquiryPeople","الملاك",{}),
+ N("adminNotes","ملاحظات إدارية أخرى")
+]},
+{id:"engineering",axis:4,title:"المحور الهندسي والدفاع المدني",blocks:[
+ H("الصيانة والشعبة الهندسية"),
+ P("maintPeople","الكادر",{}),
+ R("recMaint","سجل خفارة الصيانة"),
+ fields([F("maintHeadSign","آخر توقيع لمسؤول الشعبة الهندسية (تاريخ/ملاحظة)"),
+         F("genTotal","عدد المولدات الكلي","number"),
+         F("genBroken","عدد المولدات المتعطلة","number")]),
+ C("fuelOk","مادة الكاز متوفرة بشكل كافٍ؟",
+   "مادة الكاز متوفرة بشكل كافٍ.","مادة الكاز غير متوفرة بشكل كافٍ.","تفاصيل"),
+ H("الدفاع المدني"),
+ P("civilPeople","الكادر",{}),
+ C("civilCameras","يتوفر الوصول إلى الكاميرات في غرفة الدفاع المدني؟",
+   "توافر الوصول إلى الكاميرات في غرفة الدفاع المدني.",
+   "عدم توافر الوصول إلى الكاميرات في غرفة الدفاع المدني.","تفاصيل"),
+ R("recCivil","سجل كشف خفارة الدفاع المدني"),
+ C("civilStamp","كشف الخفارات مختوم وموقّع من مسؤول الدفاع المدني؟",
+   "كشف خفارات الدفاع المدني مختوم وموقّع من قبل مسؤول الدفاع المدني.",
+   "بعض كشف الخفارات بدون ختم مسؤول الدفاع المدني.","تفاصيل"),
+ {t:"notes",id:"civilRepeated",label:"ملاحظات وأعطال متكررة لم يُتخذ فيها إجراء (كل سطر ملاحظة)",
+  sugg:["عطل منظومة الإنذار المبكر بشكل كامل.",
+        "عدم وجود منظومة إطفاء رطب في كل المستشفى عدا قسم الديلزة.",
+        "وجود سكراب خلف وحدة الرنين.",
+        "وجود أعشاب ضارة.",
+        "وجود مخازن غير نظامية في بعض الردهات.",
+        "وجود حالات تدخين في أروقة المستشفى.",
+        "نفاد صلاحية قناني الإطفاء دون تأشيرها في سجل الخفارات."]},
+ N("engineeringNotes","ملاحظات هندسية أخرى")
+]},
+{id:"recommendations",axis:0,title:"الرأي والتوصيات",blocks:[]}
+];
+
+const REC_AUTHORITIES=[
+ {id:"committee",label:"لجنة تدقيقية من قسمنا",sugg:[
+   "تشكيل لجنة تدقيقية من قسمنا تتولى تدقيق ومتابعة إجراءات إلغاء العمل بنظام الشفت الوسطي في وحدات الصيدلة، واعتماد دوام الصيادلة من الساعة (٢:٣٠) ظهراً ولغاية (٨:٣٠) صباحاً من اليوم التالي."]},
+ {id:"legal",label:"قسم الأمور الإدارية والمالية والقانونية",sugg:[]},
+ {id:"planning",label:"قسم التخطيط والتنمية البشرية",sugg:[
+   "إمكانية رفد المستشفى بعدد من الصيادلة لتعزيز الملاك الصيدلي."]},
+ {id:"pharmacyDept",label:"قسم الصيدلية / دائرتنا",sugg:[
+   "إمكانية توفير المستلزمات الطبية إلى المستشفى لتعزيز الرصيد الموجود وتعويض النافذ منه لضمان سير العمل وتقديم الخدمات."]},
+ {id:"hospitalAdmin",label:"إدارة المستشفى",sugg:[
+   "ضرورة تواجد الأطباء الاختصاص الخفر والمدير الخافر في المستشفى.",
+   "ضرورة وجود جداول للأطباء الاختصاص معلنة في الردهات ولوحة الإعلانات في ردهة الطوارئ.",
+   "ضرورة وجود أوامر جداول الأطباء الاختصاص والأطباء المقيمين في لوحة الإعلانات في ردهة الطوارئ.",
+   "إصدار أمر إداري خاص بمسؤول ورديف الطوارئ الخافر.",
+   "إصدار أمر إداري خاص بسجل مراجعين ردهة جراحة رجال.",
+   "إمكانية توفير المستلزمات الآتية: (جبسون، بلاستر، باندج، شاش).",
+   "ضرورة ارتداء جميع الكادر الباج التعريفي والزي الرسمي.",
+   "التأكيد على وضع هوية تعريفية لجميع السجلات، وإدامة السجلات المتمزقة.",
+   "إمكانية توفير خزانة (لوكر) لحفظ الاستمارات في وحدة الوفيات.",
+   "إمكانية توفير نظام أرشفة إلكترونية مع متطلباته (حاسوب، جهاز سكنر) في وحدة الوفيات لأرشفة الاستمارات.",
+   "متابعة توفير أفلام أشعة CR في وحدة أشعة الطوارئ.",
+   "الإيعاز بضرورة إبقاء إنارة المختبر الرئيسي تعمل وعدم إغلاق أبواب المختبر الرئيسي.",
+   "ضرورة تواجد الصيادلة في صيدلية الطوارئ أثناء الخفارة.",
+   "توجيه مسؤول الخدمات لمتابعة مستوى نظافة المستشفى.",
+   "إصدار أمر إداري بفتح سجل الإحصاء المسائي.",
+   "توجيه ملاك الوحدات بضرورة الالتزام بارتداء الزي والباج التعريفي."]},
+ {id:"civilHead",label:"مسؤول الدفاع المدني",sugg:[
+   "فرض عقوبة مالية بموجب الكتاب المرقم بالعدد ٢٥٧٣٠ في ٢٠٢٤/١٠/٢٧ على جميع الموظفين غير الملتزمين بالإعمامات الوزارية الخاصة بمنع التدخين (السجائر) داخل المؤسسة.",
+   "متابعة الملاحظات والأعطال المدونة في كشف الخفارات، وإجراء اللازم.",
+   "متابعة تاريخ نفاد قناني الإطفاء، وإجراء اللازم وحسب الضوابط.",
+   "ضرورة الختم والتوقيع على كشف خفارات الدفاع المدني في السجل بشكل يومي من قبل مسؤول الدفاع المدني.",
+   "إجراء اللازم بخصوص وجود غلاية مياه داخل وحدة الصيدلية الداخلية الخافرة."]},
+ {id:"labEmergHead",label:"مسؤول مختبر الطوارئ",sugg:[
+   "متابعة إصلاح الجهاز العاطل في وحدتكم.",
+   "الإيعاز إلى الخفراء بالاهتمام بنظافة المختبر وغرفة سحب الدم.",
+   "الإيعاز إلى الخفراء بضرورة عزل النفايات الطبية عن الاعتيادية."]},
+ {id:"doctorsHead",label:"رئاسة الأطباء",sugg:[
+   "توجيه الملاكات الطبية بضرورة تنظيم الوصفة العلاجية بشكل أصولي وحسب الضوابط والتعليمات التي توجب كتابة (اسم وعمر وجنس وتشخيص المريض / ختم وتوقيع الطبيب المنظم)."]},
+ {id:"pharmacyDiv",label:"شعبة الصيدلية",sugg:[
+   "ضرورة تنسيق العمل بين الصيدلية السريرية والداخلية في الجناح (الخاص/العام) خلال المناوبات المسائية حسب الضوابط والتعليمات."]},
+ {id:"clinicalUnit",label:"وحدة الصيدلية السريرية",sugg:[
+   "التأكيد على الصيادلة الخفراء بضرورة الالتزام بتربيت وتنظيم الأدوية داخل الطبلات، ومتابعة سير العمل بشكل دقيق ومستمر.",
+   "إمكانية فتح غرفة الوحدة السريرية أمام الملاك الصيدلي الخافر، وتنظيم آلية الاستفادة منها بما لا يتعارض مع سياق العمل والتعليمات."]},
+ {id:"internalUnit",label:"وحدة الصيدلية الداخلية الخافرة",sugg:[
+   "الالتزام التام بآلية صرف المواد التي تقضي الضوابط بعدم صرفها مباشرة للمرضى، على أن يتم ذلك حصراً عن طريق الصيدلي السريري ووفقاً للتعليمات والضوابط."]},
+ {id:"emergPharmUnit",label:"وحدة صيدلية الطوارئ",sugg:[
+   "منع التدخين داخل الوحدة خلال المناوبة المسائية والمحافظة على نظافة المكان خلال وقت التكليف."]},
+ {id:"other",label:"جهة أخرى",sugg:[]}
+];
+/* ================= الحالة ================= */
+const SCHEMA_VERSION=1, LS_KEY="eveningVisits.v1";
+const STATUS_LABEL={present:"متواجد",absent:"غير متواجد",leave:"مجاز"};
+const KIND_LABEL={spec:"اختصاص",senior:"مقيم أقدم",junior:"مقيم دوري",other:"أخرى"};
+let uidSeq=1;
+const uid=()=>"u"+Date.now().toString(36)+(uidSeq++);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const clone=o=>JSON.parse(JSON.stringify(o));
+function todayISO(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function defaultState(){return{
+ meta:{member:"",axis:1},
+ fields:{hdr1:"السيد المدير العام المحترم.",hdr2:"السيد مدير قسم التفتيش المحترم.",
+   hdr3:"السيد مدير شعبة تفتيش المؤسسات الحكومية المحترم.",
+   hospital:"مستشفى الكندي التعليمي",visitDate:todayISO()},
+ checks:{},records:{},notes:{},people:{},recs:{},
+ absence:{excluded:[],edited:{}}
+};}
+function loadState(){
+ try{const raw=localStorage.getItem(LS_KEY);if(!raw)return defaultState();
+   const s=JSON.parse(raw),d=defaultState();
+   return{meta:Object.assign(d.meta,s.meta||{}),fields:Object.assign(d.fields,s.fields||{}),
+     checks:s.checks||{},records:s.records||{},notes:s.notes||{},people:s.people||{},
+     recs:s.recs||{},absence:Object.assign(d.absence,s.absence||{})};
+ }catch(e){return defaultState();}
+}
+let state=(typeof localStorage!=="undefined")?loadState():defaultState();
+let openSections=new Set(), saveTimer=null, stagedMerge=null, pendingConflicts=[];
+
+function personBlocks(){const out=[];for(const s of SECTIONS)for(const b of s.blocks)
+  if(b.t==="persons")out.push({section:s,block:b});return out;}
+function ensurePeople(){
+ for(const {block} of personBlocks()){
+  if(!Array.isArray(state.people[block.id]))state.people[block.id]=[];
+  if(block.preset&&state.people[block.id].length===0)
+   state.people[block.id]=block.preset.map(role=>({uid:uid(),role,name:"",title:"",
+     status:block.statusDefault||"",phone:"",place:"",kind:block.kindDefault||""}));
+ }
+}
+ensurePeople();
+function newRow(block){return{uid:uid(),role:"",name:"",title:"",
+  status:block.statusDefault||"",phone:"",place:"",kind:block.kindDefault||""};}
+function rowFilled(r){return !!(r&&(r.name||"").trim());}
+function allRows(){const out=[];for(const {section,block} of personBlocks())
+  for(const r of (state.people[block.id]||[]))if(rowFilled(r))out.push({section,block,row:r});return out;}
+
+/* ================= العدّادات والتركيز ================= */
+function counters(){
+ const c={specP:0,specA:0,seniorP:0,seniorA:0,juniorP:0,juniorA:0,leave:0};
+ for(const {row} of allRows()){
+  if(row.status==="leave")c.leave++;
+  const k={spec:"spec",senior:"senior",junior:"junior"}[row.kind];if(!k)continue;
+  if(row.status==="present")c[k+"P"]++;else if(row.status==="absent")c[k+"A"]++;
+ }
+ return c;
+}
+function badCleanPlaces(){
+ const out=[];
+ for(const s of SECTIONS)for(const b of s.blocks){
+  if(b.t==="check"&&b.cleanPlace&&state.checks[b.id]&&state.checks[b.id].v==="bad")out.push(b.cleanPlace);
+  if(b.t==="persons"&&b.cleanExtra)for(const r of (state.people[b.id]||[]))
+   if(rowFilled(r)&&r.status==="bad")out.push(r.name.trim());
+ }
+ return out;
+}
+function collectAbsentees(){
+ const seen=new Map();
+ for(const {section,block,row} of allRows()){
+  if(row.status!=="absent"||block.cleanExtra)continue;
+  const key=row.name.trim().replace(/\s+/g," ");
+  if(!seen.has(key))seen.set(key,{uid:row.uid,name:key,
+    title:(row.title||row.role||"").trim(),kind:row.kind||"",
+    context:section.title.replace(/ — تركيز.*$/,"")});
+ }
+ return [...seen.values()];
+}
+function absenceLine(a){
+ if(state.absence.edited[a.uid])return state.absence.edited[a.uid];
+ return a.name+(a.title?" / "+a.title:"")+(a.kind&&KIND_LABEL[a.kind]&&!(a.kind==="spec"&&a.title)&&a.title.indexOf(KIND_LABEL[a.kind])<0?" / "+KIND_LABEL[a.kind]:"");
+}
+function managerAbsent(){
+ return (state.people.corePeople||[]).some(r=>r.role==="المدير الخافر"&&rowFilled(r)&&r.status==="absent");
+}
+
+/* ================= توليد التقرير ================= */
+const arDigits=s=>String(s).replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+function fmtDate(iso){if(!iso)return"";const p=iso.split("-");if(p.length!==3)return iso;
+ return arDigits(Number(p[2])+"/"+Number(p[1])+"/"+p[0]);}
+function weekdayAr(iso){if(!iso)return"";const d=new Date(iso+"T12:00:00");
+ return["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"][d.getDay()]||"";}
+function withNote(sentence,note){
+ note=(note||"").trim();
+ if(sentence.indexOf("{note}")>=0)
+   return sentence.replace("{note}",note?" ("+note+")":"").replace(/\s+\./g,".");
+ if(note)return sentence.replace(/\.$/,"")+" ("+note+").";
+ return sentence;
+}
+function personLine(block,r){
+ if(block.cleanExtra)return "نظافة "+r.name.trim()+(r.status==="good"?" جيدة":r.status==="bad"?" غير جيدة":"")+
+   (r.title?" ("+r.title.trim()+")":"")+".";
+ let s="- ";
+ if(r.place&&r.place.trim())s+=r.place.trim()+": ";
+ if(r.role)s+=r.role+": ";
+ s+=r.name.trim();
+ if(r.title&&r.title.trim())s+=" / "+r.title.trim();
+ if(r.kind&&KIND_LABEL[r.kind]&&!(r.kind==="spec"&&r.title)&&(!r.title||r.title.indexOf(KIND_LABEL[r.kind])<0))s+=" / "+KIND_LABEL[r.kind];
+ if(r.status&&STATUS_LABEL[r.status])s+=" / "+STATUS_LABEL[r.status];
+ s+=".";
+ if(r.phone&&r.phone.trim())s+=" "+r.phone.trim();
+ return s;
+}
+function recordLine(label,attrs){
+ if(!attrs||!attrs.length)return null;
+ const phrase={maintained:"مدام",documented:"موثق",updated:"محدث",
+   order:"مزود بأمر إداري حديث",identity:"مزود بهوية تعريفية",stamped:"مختوم",
+   noOrder:"بدون أمر إداري",noIdentity:"لا يحتوي على هوية تعريفية",notMaintained:"غير مدام"};
+ const parts=REC_ATTRS.filter(a=>attrs.includes(a.v)).map(a=>phrase[a.v]);
+ return label+": "+parts.join(" و")+".";
+}
+const FIELD_SENTENCES={
+ xrayOrderMonth:v=>"وجود أمر إداري حديث لجدول خفارة شهر "+v+".",
+ labEmergOrderMonth:v=>"وجود أمر إداري معلن لجدول خفارة شهر "+v+".",
+ wardDrawOrderMonth:v=>"وجود أمر إداري للملاك الخافر لشهر "+v+".",
+ labMainOrderMonth:v=>"وجود أمر إداري معلن لجدول خفارة شهر "+v+".",
+ bloodOrderMonth:v=>"وجود جدول خفارة لشهر "+v+".",
+ labEmergRooms:v=>"يتكون مختبر الطوارئ من "+(v==="1"?"غرفة واحدة":v+" غرف")+".",
+ labEmergTotal:v=>"العدد الكلي لملاك مختبر الطوارئ: "+v+".",
+ labDrawChairs:v=>"توفر كرسي سحب دم عدد ("+v+").",
+ emergNurseCount:v=>"الكادر التمريضي المتواجد في الطوارئ ("+v+").",
+ emergLeaveCount:v=>"عدد المجازين في الطوارئ ("+v+").",
+ recEmergShiftPlace:v=>"سجل كشف الخفارة الموحد موجود عند "+v+".",
+ infectionHours:v=>"دوام وحدة مكافحة العدوى: "+v+".",
+ pharmShiftSystem:v=>"نظام الشفت/ساعات الخفارة في الصيدلية: "+v+".",
+ maintHeadSign:v=>"آخر توقيع لمسؤول الشعبة الهندسية: "+v+"."
+};
+function blockLines(section,block){
+ const lines=[];
+ if(block.t==="fields"){
+  const f=state.fields;
+  const bedIds=["bedsIntF","bedsIntM","bedsSurgF","bedsSurgM","bedsTriage"];
+  if(block.items.some(i=>bedIds.includes(i.id))){
+   const vals=bedIds.map(id=>Number(f[id])||0),total=vals.reduce((a,b)=>a+b,0);
+   if(total>0){lines.push("عدد الأسرة ("+total+") سريراً وموزعة كالآتي:");
+    const labels=["ردهة باطنية نساء","ردهة باطنية رجال","ردهة جراحة نساء","ردهة جراحة رجال","ترياج"];
+    bedIds.forEach((id,i)=>{if(f[id])lines.push("- "+labels[i]+" ("+f[id]+")");});}
+  }
+  if(block.items.some(i=>i.id==="dcTotal")&&(f.dcTotal||f.dcBad))
+   lines.push("وجود جهاز DC shock عدد "+(f.dcTotal||"؟")+(f.dcBad?"، منها "+f.dcBad+" غير صالح للعمل":"")+".");
+  if(block.items.some(i=>i.id==="genTotal")&&(f.genTotal||f.genBroken)){
+   if(f.genTotal)lines.push("عدد المولدات الكلي: ("+f.genTotal+") مولدات.");
+   if(f.genBroken)lines.push("عدد المولدات المتعطلة: ("+f.genBroken+") مولدة.");
+  }
+  for(const item of block.items){
+   if(bedIds.includes(item.id)||["dcTotal","dcBad","genTotal","genBroken"].includes(item.id))continue;
+   if(section.id==="header")continue;
+   const v=(f[item.id]||"").toString().trim();if(!v)continue;
+   lines.push(FIELD_SENTENCES[item.id]?FIELD_SENTENCES[item.id](v):item.label+": "+v+".");
+  }
+ }
+ else if(block.t==="check"){
+  const c=state.checks[block.id];if(c&&c.v){
+   const opt=block.options.find(o=>o.v===c.v);
+   if(opt)lines.push(withNote(opt.s,c.note));
+  }else if(c&&c.note&&c.note.trim())lines.push(block.label+": "+c.note.trim()+".");
+ }
+ else if(block.t==="persons"){
+  for(const r of (state.people[block.id]||[]))if(rowFilled(r))lines.push(personLine(block,r));
+ }
+ else if(block.t==="record"){
+  const l=recordLine(block.label,state.records[block.id]);if(l)lines.push(l);
+ }
+ else if(block.t==="notes"){
+  const items=(state.notes[block.id]||"").split("\n").map(s=>s.trim()).filter(Boolean);
+  if(items.length){
+   if(block.id==="emergShortage")lines.push("يوجد نقص في بعض المستلزمات:");
+   if(block.id==="pharmShortage")lines.push("لوحظ عدم توفر بعض المستلزمات الطبية الضرورية داخل شعبة الصيدلية:");
+   if(block.id==="civilRepeated")lines.push("تكرار ملاحظات وأعطال لم يتخذ فيها أي إجراء:");
+   items.forEach((s,i)=>lines.push(block.id==="civilRepeated"?(i+1)+". "+s:"- "+s));
+  }
+ }
+ return lines;
+}
+function sectionLines(section){
+ const perBlock=section.blocks.map(b=>({b,lines:b.t==="h"?[]:blockLines(section,b)}));
+ const out=[];
+ perBlock.forEach((pb,i)=>{
+  if(pb.b.t==="h"){
+   let has=false;
+   for(let j=i+1;j<perBlock.length&&perBlock[j].b.t!=="h";j++)if(perBlock[j].lines.length)has=true;
+   if(has)out.push("▫️"+pb.b.text+":-");
+  }else out.push(...pb.lines);
+ });
+ return out;
+}
+function introLines(){
+ const f=state.fields,out=[];
+ for(const id of["hdr1","hdr2","hdr3"])if((f[id]||"").trim())out.push(f[id].trim());
+ out.push("","م. زيارة تفتيشية.","");
+ const hosp=(f.hospital||"").trim(),date=fmtDate(f.visitDate),day=weekdayAr(f.visitDate),
+       time=(f.visitTime||"").trim();
+ let intro="";
+ if(f.basis==="directives")
+  intro="استناداً لتوجيهات السيد المدير العام المحترم وبإشراف مباشر من قبل مدير قسم التفتيش المحترم ومدير شعبة تفتيش المؤسسات الحكومية المحترمة تمت زيارة "+hosp+" وبعد وقت الدوام الرسمي"+(time?" الساعة "+time:"")+(day||date?" من يوم "+day+" "+date:"")+" وكالآتي:-";
+ else if(f.basis==="plan")
+  intro="استناداً إلى الخطة السنوية لشعبة تفتيش المؤسسات الصحية الحكومية أجرى فريق من قسم التفتيش شعبة تفتيش المؤسسات الصحية الحكومية زيارة تفتيشية إلى "+hosp+(date?" بتاريخ "+date:"")+(day?" يوم "+day:"")+" وبعد وقت الدوام الرسمي"+(time?" الساعة "+time:"")+" وتمت ملاحظة الآتي:";
+ else if(f.basis==="free"&&(f.basisFree||"").trim())intro=f.basisFree.trim();
+ else if(hosp)intro="تمت زيارة "+hosp+" وبعد وقت الدوام الرسمي"+(time?" الساعة "+time:"")+(day||date?" من يوم "+day+" "+date:"")+" وكالآتي:-";
+ if(intro)out.push(intro);
+ const hn=(state.notes.headerNotes||"").split("\n").map(s=>s.trim()).filter(Boolean);
+ hn.forEach(s=>out.push("- "+s));
+ return out;
+}
+function recommendationLines(){
+ const out=[],absentees=collectAbsentees().filter(a=>!state.absence.excluded.includes(a.uid));
+ const hasRecs=REC_AUTHORITIES.some(a=>(state.recs[a.id]||[]).some(s=>s.trim()));
+ if(!hasRecs&&!absentees.length)return out;
+ out.push("🛑 الرأي والتوصيات:-");
+ for(const auth of REC_AUTHORITIES){
+  const lines=(state.recs[auth.id]||[]).map(s=>s.trim()).filter(Boolean);
+  const showAbsence=auth.id==="legal"&&absentees.length;
+  if(!lines.length&&!showAbsence)continue;
+  out.push("⭕️ الإيعاز إلى "+auth.label+" بما يلي:-");
+  if(showAbsence){
+   out.push("إصدار أوامر غياب للذوات المدرجة أسماؤهم أدناه لعدم تواجدهم أثناء الزيارة التفتيشية المسائية"+
+     (state.fields.visitDate?" بتاريخ "+fmtDate(state.fields.visitDate):"")+":-");
+   absentees.forEach((a,i)=>out.push((i+1)+". "+absenceLine(a)));
+  }
+  lines.forEach(s=>out.push("- "+s));
+ }
+ return out;
+}
+function generateReport(onlyAxis){
+ const out=[];
+ if(onlyAxis==null||onlyAxis===0)out.push(...introLines());
+ for(const section of SECTIONS){
+  if(section.id==="header"||section.id==="recommendations")continue;
+  if(onlyAxis!=null&&section.axis!==onlyAxis&&section.id!=="cleanliness")continue;
+  const lines=sectionLines(section);
+  if(!lines.length)continue;
+  if(out.length)out.push("");
+  out.push("▫️"+section.title.replace(/ — تركيز.*$/,"").replace(" (مشترك)","")+":-");
+  out.push(...lines);
+ }
+ if(onlyAxis==null||onlyAxis===0){
+  const rec=recommendationLines();
+  if(rec.length){if(out.length)out.push("");out.push(...rec);}
+ }
+ return out.join("\n").replace(/\n{3,}/g,"\n\n").trim();
+}
+function sectionFilled(section){
+ if(section.id==="recommendations")
+  return REC_AUTHORITIES.some(a=>(state.recs[a.id]||[]).some(s=>s.trim()))||collectAbsentees().length>0;
+ return section.blocks.some(b=>b.t!=="h"&&blockLines(section,b).length>0);
+}
+/* ================= الدمج بلا خادم ================= */
+function pruneForExport(s){
+ s=s||state;const out={fields:{},checks:{},records:{},notes:{},people:{},recs:{},
+   absence:clone(s.absence)};
+ for(const[k,v]of Object.entries(s.fields))if(String(v||"").trim())out.fields[k]=v;
+ for(const[k,v]of Object.entries(s.checks))if(v&&(v.v||(v.note||"").trim()))out.checks[k]=v;
+ for(const[k,v]of Object.entries(s.records))if(v&&v.length)out.records[k]=v;
+ for(const[k,v]of Object.entries(s.notes))if((v||"").trim())out.notes[k]=v;
+ for(const[k,rows]of Object.entries(s.people)){
+  const filled=(rows||[]).filter(rowFilled);if(filled.length)out.people[k]=clone(filled);}
+ for(const[k,v]of Object.entries(s.recs)){
+  const lines=(v||[]).filter(x=>x.trim());if(lines.length)out.recs[k]=lines;}
+ return out;
+}
+function validateImport(obj){
+ if(!obj||typeof obj!=="object")throw new Error("الملف ليس ملف قسم صالحاً.");
+ if(obj.app!=="evening-visits")throw new Error("هذا الملف ليس من استمارة الزيارات المسائية.");
+ if(obj.schema!==SCHEMA_VERSION)throw new Error("إصدار مخطط الملف ("+obj.schema+") لا يطابق إصدار الاستمارة ("+SCHEMA_VERSION+"). حدّث الاستمارة عند الجميع ثم أعد التصدير.");
+ if(!obj.data||typeof obj.data!=="object")throw new Error("ملف القسم بلا بيانات.");
+ return obj;
+}
+function labelMaps(){
+ const fields={},checks={},people={},notes={};
+ for(const s of SECTIONS)for(const b of s.blocks){
+  if(b.t==="fields")for(const i of b.items)fields[i.id]=i.label;
+  if(b.t==="check")checks[b.id]=b.label;
+  if(b.t==="persons")people[b.id]=b.label+" ("+s.title.replace(/ — تركيز.*$/,"")+")";
+  if(b.t==="notes")notes[b.id]=b.label;
+ }
+ return{fields,checks,people,notes};
+}
+function summarizeValue(type,v){
+ if(v==null)return"—";
+ if(type==="people")return v.map(r=>r.name+(r.status?" ("+(STATUS_LABEL[r.status]||r.status)+")":"")).join("، ")||"—";
+ if(type==="check"){const o={y:"نعم",n:"لا",good:"جيدة",bad:"غير جيدة"};
+   return (o[v.v]||v.v||"")+(v.note?" — "+v.note:"");}
+ return String(v);
+}
+function planMergeInto(staged,imported,conflicts){
+ const labels=labelMaps(),merged=[];
+ const d=imported.data,member=imported.member||"عضو";
+ for(const[k,v]of Object.entries(d.fields||{})){
+  if(!String(v||"").trim())continue;
+  const mine=staged.fields[k];
+  if(!String(mine||"").trim()){staged.fields[k]=v;merged.push(labels.fields[k]||k);}
+  else if(mine!==v)conflicts.push({type:"fields",id:k,label:labels.fields[k]||k,mine,theirs:v,member,choice:"mine"});
+ }
+ for(const[k,v]of Object.entries(d.checks||{})){
+  const mine=staged.checks[k];
+  if(!mine||(!mine.v&&!(mine.note||"").trim())){staged.checks[k]=clone(v);merged.push(labels.checks[k]||k);}
+  else if(JSON.stringify(mine)!==JSON.stringify(v))
+   conflicts.push({type:"checks",id:k,label:labels.checks[k]||k,mine:clone(mine),theirs:clone(v),member,choice:"mine"});
+ }
+ for(const[k,v]of Object.entries(d.records||{})){
+  const cur=new Set(staged.records[k]||[]);let added=false;
+  for(const a of v)if(!cur.has(a)){cur.add(a);added=true;}
+  staged.records[k]=[...cur];if(added)merged.push("سجل");
+ }
+ for(const[k,v]of Object.entries(d.notes||{})){
+  if(!(v||"").trim())continue;
+  const mine=staged.notes[k];
+  if(!(mine||"").trim()){staged.notes[k]=v;merged.push(labels.notes[k]||k);}
+  else if(mine.trim()!==v.trim())
+   conflicts.push({type:"notes",id:k,label:labels.notes[k]||k,mine,theirs:v,member,choice:"mine",canMerge:true});
+ }
+ for(const[k,rows]of Object.entries(d.people||{})){
+  const mine=(staged.people[k]||[]).filter(rowFilled);
+  if(!mine.length){staged.people[k]=clone(rows);merged.push(labels.people[k]||k);}
+  else if(JSON.stringify(mine.map(r=>[r.name,r.title,r.status,r.place]))!==
+          JSON.stringify(rows.map(r=>[r.name,r.title,r.status,r.place])))
+   conflicts.push({type:"people",id:k,label:labels.people[k]||k,mine:clone(mine),theirs:clone(rows),member,choice:"mine",canMerge:true});
+ }
+ for(const[k,lines]of Object.entries(d.recs||{})){
+  const cur=staged.recs[k]||[];
+  for(const l of lines)if(!cur.includes(l))cur.push(l);
+  staged.recs[k]=cur;
+ }
+ if(d.absence){
+  staged.absence.excluded=[...new Set([...(staged.absence.excluded||[]),...(d.absence.excluded||[])])];
+  Object.assign(staged.absence.edited,d.absence.edited||{});
+ }
+ return merged;
+}
+function applyConflict(staged,c){
+ if(c.choice==="mine")return;
+ if(c.choice==="theirs"){staged[c.type][c.id]=clone(c.theirs);return;}
+ if(c.choice==="merge"&&c.type==="people"){
+  const key=r=>[r.name,r.title,r.status,r.place].join("|");
+  const seen=new Set(c.mine.map(key)),out=clone(c.mine);
+  for(const r of c.theirs)if(!seen.has(key(r)))out.push(clone(r));
+  staged.people[c.id]=out;
+ }
+ if(c.choice==="merge"&&c.type==="notes"){
+  const lines=[...new Set([...c.mine.split("\n"),...c.theirs.split("\n")].map(s=>s.trim()).filter(Boolean))];
+  staged.notes[c.id]=lines.join("\n");
+ }
+}
+
+/* ================= العرض ================= */
+const $=id=>document.getElementById(id);
+function toast(msg,ms){const t=$("toast");t.textContent=msg;t.classList.add("show");
+ clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),ms||3400);}
+function save(){
+ clearTimeout(saveTimer);$("saveState").textContent="يحفظ…";
+ saveTimer=setTimeout(()=>{try{localStorage.setItem(LS_KEY,JSON.stringify(state));
+   const d=new Date();$("saveState").textContent="حُفظ ✓ "+d.getHours()+":"+String(d.getMinutes()).padStart(2,"0");
+ }catch(e){$("saveState").textContent="تعذر الحفظ";}},250);
+}
+function focusHTML(){
+ const c=counters(),bad=badCleanPlaces(),abs=collectAbsentees();
+ const cell=(n,t,cls)=>'<div class="counter '+cls+'"><div class="n">'+n+'</div><div class="t">'+t+'</div></div>';
+ return "<h2>🎯 لوحة التركيز</h2>"+
+  '<p class="sub">تواجد الأطباء ونظافة المستشفى — تُحسب لحظياً من كل الأقسام</p>'+
+  '<div class="counters">'+
+   cell(c.specP,"اختصاص متواجد","ok")+cell(c.specA,"اختصاص غير متواجد","bad")+
+   cell(c.seniorP,"مقيم أقدم متواجد","ok")+cell(c.seniorA,"مقيم أقدم غير متواجد","bad")+
+   cell(c.juniorP,"دوري متواجد","ok")+cell(c.juniorA,"دوري غير متواجد","bad")+
+   cell(bad.length,"نظافة غير جيدة","bad")+cell(abs.length,"غير المتواجدين كلهم","bad")+
+  "</div>"+
+  '<div class="focusList"><b>غير المتواجدين ('+abs.length+'):</b> '+
+   (abs.length?esc(abs.map(a=>a.name).join("، ")):'<span class="none">لا أحد مسجل حتى الآن</span>')+"</div>"+
+  '<div class="focusList"><b>أماكن نظافتها غير جيدة:</b> '+
+   (bad.length?esc(bad.join("، ")):'<span class="none">لا مكان مسجل حتى الآن</span>')+"</div>";
+}
+function updateFocus(){$("focusPanel").innerHTML=focusHTML();}
+function updateDots(){
+ document.querySelectorAll("[data-dot]").forEach(el=>{
+  const s=SECTIONS.find(x=>x.id===el.dataset.dot);
+  el.classList.toggle("full",!!(s&&sectionFilled(s)));});
+}
+function fieldHTML(item){
+ const v=state.fields[item.id]||"";
+ let input;
+ if(item.type==="select")input='<select data-field="'+item.id+'">'+item.options.map(o=>
+   '<option value="'+esc(o[0])+'"'+(o[0]===v?" selected":"")+">"+esc(o[1])+"</option>").join("")+"</select>";
+ else input='<input type="'+item.type+'" data-field="'+item.id+'" value="'+esc(v)+'"'+
+   (item.type==="number"?' inputmode="numeric"':"")+">";
+ return '<div><label class="fl">'+esc(item.label)+"</label>"+input+"</div>";
+}
+function checkHTML(b){
+ const c=state.checks[b.id]||{};
+ return '<div class="check"><div class="cl">'+esc(b.label)+'</div><div class="seg">'+
+  b.options.map(o=>'<button type="button" data-check="'+b.id+'" data-val="'+o.v+'" class="'+
+   (c.v===o.v?"on-"+o.cls:"")+'">'+esc(o.label)+"</button>").join("")+"</div>"+
+  (b.notePh?'<div class="note"><input type="text" data-check-note="'+b.id+'" placeholder="'+
+   esc(b.notePh)+'" value="'+esc(c.note||"")+'"></div>':"")+"</div>";
+}
+function personHTML(block,r){
+ const key=block.id+":"+r.uid;
+ let h='<div class="person">';
+ if(r.role)h+='<label class="fl">'+esc(r.role)+"</label>";
+ h+='<div class="row1">'+
+  '<input type="text" data-person="'+key+':name" placeholder="'+(block.cleanExtra?"اسم المكان":"الاسم")+'" value="'+esc(r.name)+'">'+
+  '<input type="text" data-person="'+key+':title" placeholder="'+esc(block.cleanExtra?"ملاحظة":(block.titlePh||"العنوان/الاختصاص"))+'" value="'+esc(r.title)+'"></div>';
+ if(block.place||block.doctor||!block.cleanExtra){
+  h+='<div class="row2">';
+  if(block.place)h+='<input type="text" data-person="'+key+':place" placeholder="'+esc(block.placePh||"المكان")+'" value="'+esc(r.place)+'">';
+  if(block.doctor)h+='<select data-person="'+key+':kind"><option value="">النوع…</option>'+
+   Object.entries(KIND_LABEL).map(([v,l])=>'<option value="'+v+'"'+(r.kind===v?" selected":"")+">"+l+"</option>").join("")+"</select>";
+  if(!block.cleanExtra)h+='<input type="tel" data-person="'+key+':phone" placeholder="هاتف (اختياري)" value="'+esc(r.phone)+'">';
+  h+="</div>";
+ }
+ if(block.cleanExtra){
+  h+='<div class="seg">'+
+   '<button type="button" data-status="'+key+'" data-val="good" class="'+(r.status==="good"?"on-ok":"")+'">جيدة</button>'+
+   '<button type="button" data-status="'+key+'" data-val="bad" class="'+(r.status==="bad"?"on-bad":"")+'">غير جيدة</button></div>';
+ }else{
+  h+='<div class="seg">'+
+   '<button type="button" data-status="'+key+'" data-val="present" class="'+(r.status==="present"?"on-ok":"")+'">متواجد</button>'+
+   '<button type="button" data-status="'+key+'" data-val="absent" class="'+(r.status==="absent"?"on-bad":"")+'">غير متواجد</button>'+
+   '<button type="button" data-status="'+key+'" data-val="leave" class="'+(r.status==="leave"?"on-leave":"")+'">مجاز</button></div>';
+ }
+ h+='<button type="button" class="del" data-del-person="'+key+'">حذف هذا الصف</button></div>';
+ return h;
+}
+function blockHTML(section,b){
+ if(b.t==="h")return '<div class="subh">'+esc(b.text)+"</div>";
+ if(b.t==="fields")return '<div class="grid2" style="margin:8px 0">'+b.items.map(fieldHTML).join("")+"</div>";
+ if(b.t==="check")return checkHTML(b);
+ if(b.t==="record"){
+  const cur=state.records[b.id]||[];
+  return '<div class="rec"><div class="cl">'+esc(b.label)+'</div><div class="chips">'+
+   REC_ATTRS.map(a=>'<button type="button" class="chip'+(a.neg?" neg":"")+(cur.includes(a.v)?" on":"")+
+    '" data-rec-attr="'+b.id+":"+a.v+'">'+a.label+"</button>").join("")+"</div></div>";
+ }
+ if(b.t==="persons"){
+  const rows=state.people[b.id]||[];
+  return '<div class="subh" style="font-size:14.5px">'+esc(b.label)+"</div>"+
+   rows.map(r=>personHTML(b,r)).join("")+
+   '<button type="button" class="addBtn" data-add-person="'+b.id+'">+ إضافة صف</button>';
+ }
+ if(b.t==="notes"){
+  let h='<div style="margin:10px 0"><label class="fl">'+esc(b.label)+"</label>"+
+   '<textarea data-notes="'+b.id+'">'+esc(state.notes[b.id]||"")+"</textarea>";
+  if(b.sugg)h+='<div class="chips" style="margin-top:8px">'+b.sugg.map((s,i)=>
+   '<button type="button" class="chip sugg" data-sugg-notes="'+b.id+":"+i+'">+ '+esc(s)+"</button>").join("")+"</div>";
+  return h+"</div>";
+ }
+ return "";
+}
+function recommendationsHTML(){
+ const abs=collectAbsentees().filter(a=>!state.absence.excluded.includes(a.uid));
+ const bad=badCleanPlaces();
+ let h='<div class="subh">أوامر الغياب — تُبنى تلقائياً من «غير متواجد» (المجاز مستثنى)</div>';
+ if(!abs.length)h+='<p class="hint">لا غير متواجدين مسجلين حتى الآن.</p>';
+ h+=abs.map(a=>'<div class="absenceLine"><input type="text" data-absence="'+a.uid+
+   '" value="'+esc(absenceLine(a))+'"><button type="button" data-del-absence="'+a.uid+
+   '" aria-label="استبعاد من أوامر الغياب">✕</button></div>').join("");
+ h+='<div class="subh">اقتراحات تلقائية من تعبئتك</div><div class="chips">';
+ if(managerAbsent())h+='<button type="button" class="chip sugg" data-auto-rec="manager">+ بيان أسباب عدم تواجد المدير الخافر أثناء الزيارة التفتيشية</button>';
+ if(bad.length)h+='<button type="button" class="chip sugg" data-auto-rec="clean">+ متابعة نظافة الأماكن الآتية وتوجيه مسؤول الخدمات بمعالجتها: '+esc(bad.join("، "))+"</button>";
+ if(!managerAbsent()&&!bad.length)h+='<span class="hint">تظهر هنا عند تسجيل مدير خافر غير متواجد أو أماكن نظافتها غير جيدة.</span>';
+ h+="</div>";
+ for(const auth of REC_AUTHORITIES){
+  const lines=state.recs[auth.id]||[];
+  h+='<div class="recAuth"><div class="subh">الإيعاز إلى '+esc(auth.label)+"</div>";
+  h+=lines.map((l,i)=>'<div class="recLine"><textarea data-rec-line="'+auth.id+":"+i+'">'+esc(l)+
+    '</textarea><button type="button" data-del-rec="'+auth.id+":"+i+'" aria-label="حذف التوصية">✕</button></div>').join("");
+  h+='<button type="button" class="addBtn" data-add-rec="'+auth.id+'">+ إضافة توصية</button>';
+  if(auth.sugg.length)h+='<div class="chips" style="margin-top:8px">'+auth.sugg.map((s,i)=>
+   '<button type="button" class="chip sugg" data-sugg-rec="'+auth.id+":"+i+'">+ '+esc(s)+"</button>").join("")+"</div>";
+  h+="</div>";
+ }
+ return h;
+}
+function orderedSections(){
+ const axis=state.meta.axis;
+ if(axis===0)return SECTIONS.slice();
+ return SECTIONS.slice().sort((a,b)=>{
+  const rank=s=>s.axis===axis?0:(s.axis===0?1:2);
+  return rank(a)-rank(b);});
+}
+function defaultOpen(){
+ openSections=new Set();
+ for(const s of SECTIONS)
+  if(s.axis===state.meta.axis||s.id==="cleanliness"||(state.meta.axis===0&&s.id==="header"))
+   openSections.add(s.id);
+}
+function renderSections(){
+ $("sections").innerHTML=orderedSections().map(s=>{
+  const tag=s.focus?'<span class="tag focusTag">تركيز</span>':
+    (s.axis===state.meta.axis&&s.axis!==0?'<span class="tag">محورك</span>':"");
+  const body=s.id==="recommendations"?'<div id="recBody">'+recommendationsHTML()+"</div>":
+    s.blocks.map(b=>blockHTML(s,b)).join("");
+  return '<details class="sec" data-section="'+s.id+'"'+(openSections.has(s.id)?" open":"")+
+   '><summary><span class="dot" data-dot="'+s.id+'"></span>'+esc(s.title)+tag+
+   '<span class="chev">▾</span></summary><div class="secBody">'+body+"</div></details>";
+ }).join("");
+ updateDots();
+}
+function renderAxis(){
+ $("axisGrid").innerHTML=AXES.map(a=>'<button type="button" class="axisBtn'+
+  (state.meta.axis===a.id?" on":"")+'" data-axis="'+a.id+'">'+a.name+"<small>"+a.desc+"</small></button>").join("");
+ $("memberName").value=state.meta.member||"";
+}
+function renderAll(){renderAxis();updateFocus();renderSections();}
+function refreshRecBody(){const el=$("recBody");if(el){el.innerHTML=recommendationsHTML();updateDots();}}
+/* ================= الأحداث ================= */
+function afterChange(){save();updateFocus();updateDots();}
+function findBlock(listId){for(const s of SECTIONS)for(const b of s.blocks)
+ if(b.t==="persons"&&b.id===listId)return b;return null;}
+function bindEvents(){
+ $("memberName").addEventListener("input",e=>{state.meta.member=e.target.value;save();});
+ $("axisGrid").addEventListener("click",e=>{
+  const btn=e.target.closest("[data-axis]");if(!btn)return;
+  state.meta.axis=Number(btn.dataset.axis);defaultOpen();renderAll();save();
+  toast("محورك الآن: "+AXES.find(a=>a.id===state.meta.axis).desc);
+ });
+ const sec=$("sections");
+ sec.addEventListener("input",e=>{
+  const t=e.target;
+  if(t.dataset.field!==undefined&&t.dataset.field){state.fields[t.dataset.field]=t.value;afterChange();}
+  else if(t.dataset.checkNote){const id=t.dataset.checkNote;
+    state.checks[id]=Object.assign({},state.checks[id],{note:t.value});afterChange();}
+  else if(t.dataset.notes){state.notes[t.dataset.notes]=t.value;afterChange();}
+  else if(t.dataset.person){const[listId,rowUid,prop]=t.dataset.person.split(":");
+    const r=(state.people[listId]||[]).find(x=>x.uid===rowUid);
+    if(r){r[prop]=t.value;afterChange();}}
+  else if(t.dataset.recLine){const[auth,idx]=t.dataset.recLine.split(":");
+    state.recs[auth][Number(idx)]=t.value;afterChange();}
+  else if(t.dataset.absence){state.absence.edited[t.dataset.absence]=t.value;save();}
+ });
+ sec.addEventListener("change",e=>{
+  const t=e.target;
+  if(t.dataset.field){state.fields[t.dataset.field]=t.value;afterChange();}
+  if(t.dataset.person){const[listId,rowUid,prop]=t.dataset.person.split(":");
+    const r=(state.people[listId]||[]).find(x=>x.uid===rowUid);
+    if(r){r[prop]=t.value;afterChange();}}
+ });
+ sec.addEventListener("click",e=>{
+  const t=e.target.closest("button");if(!t)return;
+  if(t.dataset.check){const id=t.dataset.check,cur=state.checks[id]||{};
+    state.checks[id]=Object.assign({},cur,{v:cur.v===t.dataset.val?"":t.dataset.val});
+    renderSections();afterChange();}
+  else if(t.dataset.status){const[listId,rowUid]=t.dataset.status.split(":");
+    const r=(state.people[listId]||[]).find(x=>x.uid===rowUid);
+    if(r){r.status=r.status===t.dataset.val?"":t.dataset.val;renderSections();afterChange();}}
+  else if(t.dataset.recAttr){const[id,attr]=t.dataset.recAttr.split(":");
+    const cur=new Set(state.records[id]||[]);
+    cur.has(attr)?cur.delete(attr):cur.add(attr);
+    state.records[id]=[...cur];renderSections();afterChange();}
+  else if(t.dataset.addPerson){const b=findBlock(t.dataset.addPerson);
+    state.people[b.id].push(newRow(b));renderSections();afterChange();}
+  else if(t.dataset.delPerson){const[listId,rowUid]=t.dataset.delPerson.split(":");
+    state.people[listId]=(state.people[listId]||[]).filter(r=>r.uid!==rowUid);
+    if(!state.people[listId].length){const b=findBlock(listId);
+      if(b&&b.preset)state.people[listId]=b.preset.map(role=>({uid:uid(),role,name:"",title:"",status:b.statusDefault||"",phone:"",place:"",kind:b.kindDefault||""}));}
+    renderSections();afterChange();}
+  else if(t.dataset.suggNotes){const[id,idx]=t.dataset.suggNotes.split(":");
+    let sugg=null;for(const s of SECTIONS)for(const b of s.blocks)if(b.id===id)sugg=b.sugg;
+    const line=sugg[Number(idx)],cur=(state.notes[id]||"").trim();
+    if(!cur.split("\n").includes(line))state.notes[id]=cur?cur+"\n"+line:line;
+    renderSections();afterChange();}
+  else if(t.dataset.addRec){const auth=t.dataset.addRec;
+    (state.recs[auth]=state.recs[auth]||[]).push("");renderSections();afterChange();}
+  else if(t.dataset.delRec){const[auth,idx]=t.dataset.delRec.split(":");
+    state.recs[auth].splice(Number(idx),1);renderSections();afterChange();}
+  else if(t.dataset.suggRec){const[auth,idx]=t.dataset.suggRec.split(":");
+    const line=REC_AUTHORITIES.find(a=>a.id===auth).sugg[Number(idx)];
+    const cur=state.recs[auth]=state.recs[auth]||[];
+    if(!cur.includes(line))cur.push(line);
+    renderSections();afterChange();toast("أُضيفت التوصية — حرّرها إن احتجت");}
+  else if(t.dataset.autoRec){
+    if(t.dataset.autoRec==="manager"){
+     const line="بيان أسباب عدم تواجد المدير الخافر أثناء الزيارة التفتيشية"+
+       (state.fields.visitDate?" ليوم "+weekdayAr(state.fields.visitDate)+" "+fmtDate(state.fields.visitDate):"")+".";
+     const cur=state.recs.hospitalAdmin=state.recs.hospitalAdmin||[];
+     if(!cur.includes(line))cur.push(line);
+    }else{
+     const line="متابعة نظافة الأماكن الآتية وتوجيه مسؤول الخدمات بمعالجتها: "+badCleanPlaces().join("، ")+".";
+     const cur=state.recs.hospitalAdmin=state.recs.hospitalAdmin||[];
+     if(!cur.includes(line))cur.push(line);
+    }
+    renderSections();afterChange();toast("أُضيف الاقتراح إلى توصيات إدارة المستشفى");}
+  else if(t.dataset.delAbsence){state.absence.excluded.push(t.dataset.delAbsence);
+    refreshRecBody();afterChange();}
+ });
+ sec.addEventListener("toggle",e=>{
+  const d=e.target;if(!d.dataset||!d.dataset.section)return;
+  d.open?openSections.add(d.dataset.section):openSections.delete(d.dataset.section);
+  if(d.open&&d.dataset.section==="recommendations")refreshRecBody();
+ },true);
+
+ $("exportBtn").addEventListener("click",exportSection);
+ $("exportBtn2").addEventListener("click",exportSection);
+ $("copySectionBtn").addEventListener("click",async()=>{
+  const text=generateReport(state.meta.axis===0?null:state.meta.axis);
+  toast(await copyText(text)?"نُسخ نص قسمك — الصقه أين تشاء":"تعذر النسخ التلقائي");});
+ $("importBtn").addEventListener("click",()=>$("importFile").click());
+ $("importFile").addEventListener("change",e=>{importFiles([...e.target.files]);e.target.value="";});
+ $("applyConflictsBtn").addEventListener("click",applyStagedMerge);
+ const cancel=$("cancelConflictsBtn");
+ if(cancel)cancel.addEventListener("click",()=>{$("conflictModal").classList.remove("open");
+   stagedMerge=null;pendingConflicts=[];toast("أُلغي الدمج — لم يتغير شيء");});
+ $("previewBtn").addEventListener("click",openPreview);
+ $("closePreviewBtn").addEventListener("click",()=>$("previewModal").classList.remove("open"));
+ $("copyReportBtn").addEventListener("click",async()=>
+   toast(await copyText($("reportText").textContent)?"نُسخ التقرير كاملاً":"تعذر النسخ التلقائي"));
+ $("shareReportBtn").addEventListener("click",async()=>{
+   const text=$("reportText").textContent;
+   if(navigator.share){try{await navigator.share({title:"تقرير زيارة تفتيشية مسائية",text});}catch(e){}}
+   else toast(await copyText(text)?"لا مشاركة مباشرة هنا — نُسخ النص بدلاً من ذلك":"تعذر النسخ");});
+ $("downloadReportBtn").addEventListener("click",()=>
+   downloadBlob(new Blob([$("reportText").textContent],{type:"text/plain;charset=utf-8"}),
+     "evening-visit-report-"+(state.fields.visitDate||todayISO())+".txt"));
+ $("printReportBtn").addEventListener("click",()=>window.print());
+ $("newVisitBtn").addEventListener("click",()=>{
+   if(!confirm("بدء زيارة جديدة ومسح كل التعبئة على هذا الهاتف؟ تأكد أنك أرسلت قسمك أو نسخت التقرير أولاً."))return;
+   const meta=state.meta;state=defaultState();state.meta=meta;ensurePeople();
+   defaultOpen();renderAll();save();window.scrollTo({top:0,behavior:"smooth"});
+   toast("بدأت زيارة جديدة — الاسم والمحور بقيا كما هما");});
+}
+async function copyText(text){
+ try{await navigator.clipboard.writeText(text);return true;}
+ catch(e){const ta=document.createElement("textarea");ta.value=text;
+  ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);
+  ta.select();let ok=false;try{ok=document.execCommand("copy");}catch(_){}
+  ta.remove();return ok;}
+}
+function downloadBlob(blob,name){
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;
+ document.body.appendChild(a);a.click();
+ setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},800);
+}
+async function exportSection(){
+ const payload={app:"evening-visits",schema:SCHEMA_VERSION,
+   member:state.meta.member||"عضو",axis:state.meta.axis,
+   exportedAt:new Date().toISOString(),data:pruneForExport()};
+ const name="evening-visit-axis"+state.meta.axis+"-"+(state.fields.visitDate||todayISO())+".json";
+ const file=new File([JSON.stringify(payload,null,1)],name,{type:"application/json"});
+ if(navigator.canShare&&navigator.canShare({files:[file]})){
+  try{await navigator.share({files:[file],title:"ملف قسم الزيارة المسائية"});
+    toast("أُرسل ملف قسمك");return;}catch(e){if(e&&e.name==="AbortError")return;}
+ }
+ downloadBlob(file,name);
+ toast("نُزّل ملف قسمك — أرسله للمجمّع متى توفرت شبكة");
+}
+async function importFiles(files){
+ if(!files.length)return;
+ stagedMerge=clone(state);pendingConflicts=[];
+ const reports=[];
+ for(const file of files){
+  try{
+   const obj=validateImport(JSON.parse(await file.text()));
+   const merged=planMergeInto(stagedMerge,obj,pendingConflicts);
+   reports.push("✓ "+(obj.member||file.name)+" (محور "+obj.axis+")"+
+     (merged.length?": أُدمج "+[...new Set(merged)].slice(0,6).join("، "):": لا جديد"));
+  }catch(err){reports.push("✕ "+file.name+": "+err.message);}
+ }
+ $("mergeReport").textContent=reports.join(" | ");
+ if(pendingConflicts.length){renderConflicts();$("conflictModal").classList.add("open");}
+ else applyStagedMerge();
+}
+function renderConflicts(){
+ $("conflictList").innerHTML=pendingConflicts.map((c,i)=>
+  '<div class="conflict"><b>'+esc(c.label)+'</b> — اختلاف مع قسم '+esc(c.member)+
+  '<div class="vals">'+
+   '<button type="button" class="val'+(c.choice==="mine"?" on":"")+'" data-conflict="'+i+':mine"><b>الحالي عندك:</b><br>'+esc(summarizeValue(c.type,c.mine))+"</button>"+
+   '<button type="button" class="val'+(c.choice==="theirs"?" on":"")+'" data-conflict="'+i+':theirs"><b>من '+esc(c.member)+':</b><br>'+esc(summarizeValue(c.type,c.theirs))+"</button>"+
+  "</div>"+
+  (c.canMerge?'<button type="button" class="val'+(c.choice==="merge"?" on":"")+
+    '" data-conflict="'+i+':merge" style="width:100%;margin-top:8px"><b>دمج الاثنين</b> (كل الصفوف/الأسطر دون تكرار)</button>':"")+
+  "</div>").join("");
+ $("conflictList").querySelectorAll("[data-conflict]").forEach(btn=>
+  btn.addEventListener("click",()=>{const[i,choice]=btn.dataset.conflict.split(":");
+    pendingConflicts[Number(i)].choice=choice;renderConflicts();}));
+}
+function applyStagedMerge(){
+ if(!stagedMerge)return;
+ for(const c of pendingConflicts)applyConflict(stagedMerge,c);
+ const nConf=pendingConflicts.length;
+ state=stagedMerge;stagedMerge=null;pendingConflicts=[];
+ ensurePeople();$("conflictModal").classList.remove("open");
+ renderAll();save();
+ toast(nConf?"اكتمل الدمج بعد حل "+nConf+" تعارض":"اكتمل دمج أقسام الفريق بلا تعارضات");
+}
+function openPreview(){
+ refreshRecBody();
+ const c=counters(),bad=badCleanPlaces(),abs=collectAbsentees();
+ $("previewFocus").innerHTML='<div class="card focus" style="margin-bottom:12px">'+focusHTML()+"</div>";
+ $("reportText").textContent=generateReport(null)||"الاستمارة فارغة بعد — عبّئ قسماً أولاً.";
+ $("previewModal").classList.add("open");
+}
+
+/* ================= الأوفلاين والتثبيت ================= */
+function updateConn(){
+ const el=$("connState");if(!el)return;
+ el.textContent=navigator.onLine?"متصل":"غير متصل — التعبئة مستمرة";
+ el.style.background=navigator.onLine?"rgba(255,255,255,.14)":"#8a6d00";
+}
+function setupOffline(){
+ updateConn();
+ window.addEventListener("online",()=>{updateConn();toast("عادت الشبكة");});
+ window.addEventListener("offline",()=>{updateConn();
+   toast("انقطعت الشبكة — الاستمارة تعمل أوفلاين كاملة، وبياناتك محفوظة على الهاتف");});
+ if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
+  navigator.serviceWorker.register("sw.js").then(reg=>{
+   reg.addEventListener("updatefound",()=>{
+    const nw=reg.installing;if(!nw)return;
+    nw.addEventListener("statechange",()=>{
+     if(nw.state==="installed"&&navigator.serviceWorker.controller){
+      const t=$("toast");
+      t.innerHTML='يتوفر تحديث للاستمارة — <button type="button" id="swReload" '+
+       'style="background:#fff;color:#0b3d3a;border:none;border-radius:8px;padding:6px 14px;'+
+       'font:inherit;font-weight:800;cursor:pointer">حدّث الآن</button> بياناتك المحفوظة لن تُمس.';
+      t.classList.add("show");
+      $("swReload").addEventListener("click",()=>{
+       if(reg.waiting)reg.waiting.postMessage({type:"SKIP_WAITING"});
+       setTimeout(()=>location.reload(),350);});
+     }});});
+  }).catch(()=>{});
+ }
+ let installPrompt=null;
+ window.addEventListener("beforeinstallprompt",e=>{
+  e.preventDefault();installPrompt=e;
+  const btn=document.createElement("button");
+  btn.className="btn primary";btn.type="button";btn.style.width="100%";btn.style.marginTop="12px";
+  btn.textContent="تثبيت الاستمارة على الشاشة الرئيسية";
+  btn.addEventListener("click",async()=>{btn.remove();
+    if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;}});
+  $("startCard").appendChild(btn);
+ });
+ if(/iphone|ipad/i.test(navigator.userAgent)&&!window.navigator.standalone){
+  const p=document.createElement("p");p.className="hint";
+  p.textContent="للتثبيت على آيفون: زر المشاركة في سفاري ← «إضافة إلى الشاشة الرئيسية». افتحها مرة وأنت متصل، وبعدها تعمل أوفلاين كاملة.";
+  $("startCard").appendChild(p);
+ }
+}
+function init(){
+ defaultOpen();renderAll();bindEvents();setupOffline();
+ $("saveState").textContent="جاهز — الحفظ تلقائي";
+}
+if(typeof document!=="undefined"&&document.getElementById("sections"))init();
+if(typeof module!=="undefined"&&module.exports)
+ module.exports={SECTIONS,REC_AUTHORITIES,generateReport,counters,badCleanPlaces,
+  collectAbsentees,pruneForExport,validateImport,planMergeInto,applyConflict,
+  defaultState,ensurePeople,setState:s=>{state=s;ensurePeople();},getState:()=>state};
+</script>
+</body>
+</html>

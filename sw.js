@@ -1,6 +1,6 @@
 /* استمارة الزيارات المسائية — أوفلاين بعد أول زيارة.
    البيانات المحفوظة (localStorage) لا يمسّها تحديث النسخة أبداً. */
-const CACHE = "evening-visits-v1";
+const CACHE = "evening-visits-v2";
 const ASSETS = [
   "./",
   "index.html",

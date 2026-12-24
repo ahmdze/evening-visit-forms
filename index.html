@@ -286,7 +286,7 @@ const SECTIONS=[
  N("headerNotes","ملاحظات إضافية في المقدمة (كل سطر بند)")
 ]},
 {id:"core",axis:1,title:"الخفراء الأساسيون",blocks:[
- P("corePeople","الخفراء الأساسيون",{doctor:true,preset:[
+ P("corePeople","الخفراء الأساسيون",{preset:[
    "المدير الخافر","رئيس الأطباء","المعاون الإداري الخافر",
    "شؤون التمريض الخافر","الدفاع المدني","الصيانة"]}),
  H("ملاحظات عامة عند الدخول"),
@@ -304,8 +304,8 @@ const SECTIONS=[
  N("coreNotes","ملاحظات عامة أخرى")
 ]},
 {id:"specialists",axis:1,focus:true,title:"الأطباء الاختصاص — تركيز",blocks:[
- P("specPeople","الأطباء الاختصاص الخفر",{doctor:true,kindDefault:"spec",titlePh:"الاختصاص"}),
- P("oncallPeople","الأطباء الاختصاص (الاستدعاء)",{doctor:true,kindDefault:"spec",titlePh:"الاختصاص"}),
+ P("specPeople","الأطباء الاختصاص الخفر",{kindDefault:"spec",titlePh:"الاختصاص"}),
+ P("oncallPeople","الأطباء الاختصاص (الاستدعاء)",{kindDefault:"spec",titlePh:"الاختصاص"}),
  H("جداول الاختصاص وتواجد أخصائي الطوارئ"),
  C("specTableGiven","تم تزويد الفريق بجدول الأطباء الاختصاص؟",
    "تم تزويد الفريق بجدول الأطباء الاختصاص.","لم يتم تزويدنا بجدول للأطباء الاختصاص."),
@@ -323,7 +323,9 @@ const SECTIONS=[
  N("specNotes","ملاحظات أخرى عن الاختصاص")
 ]},
 {id:"residents",axis:1,focus:true,title:"الأطباء المقيمون — تركيز",blocks:[
- P("residentPeople","المقيمون بحسب المكان",{doctor:true,place:true,kindDefault:"junior",
+ P("residentSeniorPeople","المقيمون القدمى بحسب المكان",{place:true,kindDefault:"senior",
+   titlePh:"الاختصاص/القسم",placePh:"المكان: جراحة طوارئ، باطنية طوارئ، ردهة…"}),
+ P("residentPeople","المقيمون الدوريون بحسب المكان",{place:true,kindDefault:"junior",
    titlePh:"الاختصاص/القسم",placePh:"المكان: جراحة طوارئ، باطنية طوارئ، ردهة…"}),
  N("residentNotes","ملاحظات أخرى عن المقيمين")
 ]},
@@ -413,7 +415,7 @@ const SECTIONS=[
  R("recXrayVisitors","سجل مراجعي أشعة الطوارئ"),
  R("recXrayHandover","سجل الاستلام والتسليم — أشعة الطوارئ"),
  H("ردهة طوارئ جراحة رجال ونساء"),
- P("emergSurgDoctors","الأطباء",{doctor:true,kindDefault:"junior"}),
+ P("emergSurgDoctors","الأطباء",{}),
  P("emergSurgNurses","الملاك التمريضي",{}),
  C("emergSurgOxygen","أوكسجين مركزي؟","يوجد أوكسجين مركزي.","لا يوجد أوكسجين مركزي."),
  C("emergSurgSupplies","المستلزمات الطبية متوفرة (شراشف وكفوف)؟",
@@ -422,7 +424,7 @@ const SECTIONS=[
    "لوحظ عدم عمل بعض الأجهزة{note}.","الجهاز العاطل: DC shock…"),
  R("recEmergSurg","سجل الاستلام والتسليم — جراحة الطوارئ"),
  H("ردهة الباطنية رجال ونساء (طوارئ)"),
- P("emergIntDoctors","الأطباء",{doctor:true,kindDefault:"junior"}),
+ P("emergIntDoctors","الأطباء",{}),
  P("emergIntNurses","الملاك التمريضي",{}),
  C("emergIntOxygen","أوكسجين مركزي؟","يوجد أوكسجين مركزي.","لا يوجد أوكسجين مركزي."),
  C("emergIntSupplies","المستلزمات الطبية متوفرة (شراشف وكفوف)؟",
@@ -431,7 +433,7 @@ const SECTIONS=[
    "لوحظ عدم عمل بعض الأجهزة{note}.","الجهاز العاطل"),
  R("recEmergInt","سجل الاستلام والتسليم — باطنية الطوارئ"),
  H("العمليات الصغرى"),
- P("minorOpsDoctors","الأطباء",{doctor:true}),
+ P("minorOpsDoctors","الأطباء",{}),
  P("minorOpsNurses","الملاك التمريضي",{}),
  C("minorOpsOxygen","أوكسجين مركزي؟","يوجد أوكسجين مركزي.","لا يوجد أوكسجين مركزي."),
  C("minorOpsSupplies","المستلزمات الطبية متوفرة (شراشف وكفوف)؟",
@@ -443,18 +445,18 @@ const SECTIONS=[
  N("emergencyNotes","ملاحظات طوارئ أخرى")
 ]},
 {id:"wards",axis:2,title:"الردهات",blocks:[
- H("CCU"),P("wardCcu","الملاك",{doctor:true,preset:["الطبيب المعالج","الصيدلي السريري","الممرضون"]}),
- H("باطنية رجال"),P("wardIntM","الملاك",{doctor:true,preset:["الطبيب المعالج","الصيدلي السريري","الممرضون"]}),
- H("جراحة رجال"),P("wardSurgM","الملاك",{doctor:true,preset:["الطبيب المعالج","الصيدلي السريري","الممرضون"]}),
- H("باطنية نساء"),P("wardIntF","الملاك",{doctor:true,preset:["الطبيب المعالج","الصيدلي السريري","الممرضون"]}),
- H("الردهة العصبية"),P("wardNeuro","الملاك",{doctor:true,preset:["الطبيب المعالج","الصيدلي السريري","الممرضون"]}),
- H("RCU"),P("wardRcu","الملاك",{doctor:true,preset:["الطبيب المعالج","الصيدلي السريري","الممرضون","تقني تخدير"]}),
- H("ردهة غسيل الكلى"),P("wardDialysis","الملاك",{doctor:true,preset:["الطبيب المعالج","الصيدلي السريري","أمين مخزن المواد"]}),
+ H("CCU"),P("wardCcu","الملاك",{preset:["الطبيب المعالج","الصيدلي السريري","الممرضون"]}),
+ H("باطنية رجال"),P("wardIntM","الملاك",{preset:["الطبيب المعالج","الصيدلي السريري","الممرضون"]}),
+ H("جراحة رجال"),P("wardSurgM","الملاك",{preset:["الطبيب المعالج","الصيدلي السريري","الممرضون"]}),
+ H("باطنية نساء"),P("wardIntF","الملاك",{preset:["الطبيب المعالج","الصيدلي السريري","الممرضون"]}),
+ H("الردهة العصبية"),P("wardNeuro","الملاك",{preset:["الطبيب المعالج","الصيدلي السريري","الممرضون"]}),
+ H("RCU"),P("wardRcu","الملاك",{preset:["الطبيب المعالج","الصيدلي السريري","الممرضون","تقني تخدير"]}),
+ H("ردهة غسيل الكلى"),P("wardDialysis","الملاك",{preset:["الطبيب المعالج","الصيدلي السريري","أمين مخزن المواد"]}),
  C("dialysisHours","عمليات غسيل الكلى تنتهي مساءً والوحدات مهيأة لحالة طارئة؟",
    "تنتهي عمليات غسيل الكلى في الساعة السادسة مساءً وتبقى الوحدات مهيأة في حالة قدوم حالة طارئة.",
    "لوحظ عدم تهيئة وحدات غسيل الكلى لحالة طارئة بعد انتهاء العمليات.","ساعة الانتهاء/تفاصيل"),
- H("الجناح الخاص"),P("wardPrivate","الملاك",{doctor:true,preset:["الطبيب المعالج","الصيدلي السريري","الممرضون"]}),
- H("ردهة إضافية"),P("wardExtra","الملاك (اكتب اسم الردهة في العنوان)",{doctor:true,place:true,placePh:"اسم الردهة"}),
+ H("الجناح الخاص"),P("wardPrivate","الملاك",{preset:["الطبيب المعالج","الصيدلي السريري","الممرضون"]}),
+ H("ردهة إضافية"),P("wardExtra","الملاك (اكتب اسم الردهة في العنوان)",{place:true,placePh:"اسم الردهة"}),
  H("بنود مشتركة للردهات"),
  C("wardsOrders","توجد أوامر إدارية بتسمية الخفراء (صيادلة سريريون وأطباء وممرضون)؟",
    "وجود الأوامر الإدارية الخاصة بتسمية الخفراء من الصيادلة السريريين والأطباء والممرضين.",
@@ -465,7 +467,7 @@ const SECTIONS=[
  N("wardsNotes","ملاحظات الردهات (إغلاق باب ردهة، تربيت طبلات، غرفة صيدلية سريرية…)")
 ]},
 {id:"operations",axis:2,title:"العمليات الطارئة",blocks:[
- P("opsDoctor","الطبيب",{doctor:true,kindDefault:"spec"}),
+ P("opsDoctor","الطبيب",{}),
  P("opsNurses","الملاك التمريضي",{}),
  P("opsAnesthesia","ملاك التخدير",{}),
  C("opsDuring","توجد عمليات أثناء الزيارة التفتيشية؟",
@@ -813,11 +815,17 @@ function allRows(){const out=[];for(const {section,block} of personBlocks())
   for(const r of (state.people[block.id]||[]))if(rowFilled(r))out.push({section,block,row:r});return out;}
 
 /* ================= العدّادات والتركيز ================= */
+function derivedKind(block,row){
+ if(block.id==="specPeople"||block.id==="oncallPeople")return "spec";
+ if(block.id==="residentSeniorPeople")return "senior";
+ if(block.id==="residentPeople")return row&&row.kind==="senior"?"senior":"junior";
+ return "";
+}
 function counters(){
  const c={specP:0,specA:0,seniorP:0,seniorA:0,juniorP:0,juniorA:0,leave:0};
- for(const {row} of allRows()){
+ for(const {block,row} of allRows()){
   if(row.status==="leave")c.leave++;
-  const k={spec:"spec",senior:"senior",junior:"junior"}[row.kind];if(!k)continue;
+  const k=derivedKind(block,row);if(!k)continue;
   if(row.status==="present")c[k+"P"]++;else if(row.status==="absent")c[k+"A"]++;
  }
  return c;
@@ -837,7 +845,7 @@ function collectAbsentees(){
   if(row.status!=="absent"||block.cleanExtra)continue;
   const key=row.name.trim().replace(/\s+/g," ");
   if(!seen.has(key))seen.set(key,{uid:row.uid,name:key,
-    title:(row.title||row.role||"").trim(),kind:row.kind||"",
+    title:(row.title||row.role||"").trim(),kind:derivedKind(block,row),
     context:section.title.replace(/ — تركيز.*$/,"")});
  }
  return [...seen.values()];
@@ -871,7 +879,8 @@ function personLine(block,r){
  if(r.role)s+=r.role+": ";
  s+=r.name.trim();
  if(r.title&&r.title.trim())s+=" / "+r.title.trim();
- if(r.kind&&KIND_LABEL[r.kind]&&!(r.kind==="spec"&&r.title)&&(!r.title||r.title.indexOf(KIND_LABEL[r.kind])<0))s+=" / "+KIND_LABEL[r.kind];
+ const dk=derivedKind(block,r);
+ if(dk&&KIND_LABEL[dk]&&!(dk==="spec"&&r.title)&&(!r.title||r.title.indexOf(KIND_LABEL[dk])<0))s+=" / "+KIND_LABEL[dk];
  if(r.status&&STATUS_LABEL[r.status])s+=" / "+STATUS_LABEL[r.status];
  s+=".";
  if(r.phone&&r.phone.trim())s+=" "+r.phone.trim();
@@ -1174,11 +1183,9 @@ function personHTML(block,r){
  h+='<div class="row1">'+
   '<input type="text" data-person="'+key+':name" placeholder="'+(block.cleanExtra?"اسم المكان":"الاسم")+'" value="'+esc(r.name)+'">'+
   '<input type="text" data-person="'+key+':title" placeholder="'+esc(block.cleanExtra?"ملاحظة":(block.titlePh||"العنوان/الاختصاص"))+'" value="'+esc(r.title)+'"></div>';
- if(block.place||block.doctor||!block.cleanExtra){
+ if(block.place||!block.cleanExtra){
   h+='<div class="row2">';
   if(block.place)h+='<input type="text" data-person="'+key+':place" placeholder="'+esc(block.placePh||"المكان")+'" value="'+esc(r.place)+'">';
-  if(block.doctor)h+='<select data-person="'+key+':kind"><option value="">النوع…</option>'+
-   Object.entries(KIND_LABEL).map(([v,l])=>'<option value="'+v+'"'+(r.kind===v?" selected":"")+">"+l+"</option>").join("")+"</select>";
   if(!block.cleanExtra)h+='<input type="tel" data-person="'+key+':phone" placeholder="هاتف (اختياري)" value="'+esc(r.phone)+'">';
   h+="</div>";
  }
